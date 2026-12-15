@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rizqi Sabilla — Rogue System</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --background: #070606;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --amber: #d97706;
+        --amber-light: #f59e0b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 80vh;
+        margin: 0;
+        padding: 0;
+        background: var(--background);
+      }
+
+      body {
+        overflow-x: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .hero {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        width: 100%;
+        align-items: center;
+        justify-content: flex-start;
+        overflow: hidden;
+        padding: 48px 24px;
+        color: var(--text);
+        text-align: center;
+        background-color: var(--background);
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        background-size: 52px 52px;
+      }
+
+      .content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        max-width: 800px;
+        margin-top: clamp(72px, 14vh, 150px);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        width: min(100%, 900px);
+        margin: 40px auto 0;
+        padding: 0 24px 40px;
+        color: var(--text);
+        background: transparent;
+      }
+
+      .stats-heading {
+        grid-column: 1 / -1;
+        margin: 0;
+        color: var(--amber-light);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.35em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .stat {
+        min-height: 132px;
+        padding: 24px 18px;
+        border: 1px solid rgba(245, 158, 11, 0.2);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.025);
+        text-align: center;
+      }
+
+      .stat-value {
+        display: block;
+        color: var(--text);
+        font-size: clamp(22px, 4vw, 38px);
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .stat-label {
+        display: block;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .eyebrow {
+        min-height: 20px;
+        margin: 0 0 42px;
+        color: var(--amber-light);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.42em;
+        text-transform: uppercase;
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+
+      .intro {
+        margin: 0 0 12px;
+        color: var(--amber);
+        font-size: clamp(18px, 2.2vw, 21px);
+        font-weight: 700;
+        text-align: left;
+        animation: fade-up 0.7s ease both;
+      }
+
+      .name {
+        margin: 0;
+        min-height: 1.05em;
+        color: var(--text);
+        font-size: clamp(44px, 8vw, 92px);
+        line-height: 1.05;
+        letter-spacing: -0.06em;
+        white-space: nowrap;
+      }
+
+      .name-letter {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(0);
+        transition: opacity 0.08s ease;
+      }
+
+      .name-letter--accent {
+        color: var(--amber-light);
+      }
+
+      .name-letter.is-typed {
+        opacity: 1;
+      }
+
+      .name.typing::after {
+        display: inline-block;
+        width: 3px;
+        height: 0.8em;
+        margin-left: 10px;
+        vertical-align: -0.05em;
+        content: "";
+        background: var(--amber-light);
+        animation: blink-cursor 0.8s steps(1) infinite;
+      }
+
+      .meteor-rain {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .meteor {
+        position: absolute;
+        top: -18%;
+        left: var(--meteor-left);
+        width: 1px;
+        height: var(--meteor-length);
+        opacity: 0;
+        transform: translateY(0);
+        background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.95));
+        filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
+        animation: meteor-fall var(--meteor-duration) linear var(--meteor-delay) infinite;
+      }
+
+      .description {
+        max-width: 650px;
+        margin: 28px auto 0;
+        color: var(--muted);
+        font-size: clamp(16px, 2vw, 20px);
+        line-height: 1.8;
+        animation: fade-up 0.8s ease 0.7s both;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 38px;
+        padding: 14px 30px;
+        border-radius: 6px;
+        color: white;
+        background: var(--amber);
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          color 0.3s ease,
+          background 0.3s ease,
+          transform 0.3s ease;
+        animation: fade-up 0.8s ease 0.9s both;
+      }
+
+      .button:hover {
+        color: var(--background);
+        background: var(--amber-light);
+        transform: translateY(-3px);
+      }
+
+      .button:focus-visible {
+        outline: 2px solid var(--amber-light);
+        outline-offset: 4px;
+      }
+
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes blink-cursor {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes meteor-fall {
+        0% {
+          opacity: 0;
+          transform: translateY(0);
+        }
+        12% {
+          opacity: 0.9;
+        }
+        58% {
+          opacity: 0.75;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(850px);
+        }
+      }
+
+      @media (max-width: 520px) {
+        .hero {
+          padding: 40px 20px;
+        }
+
+        .content {
+          margin-top: 64px;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          margin-top: 32px;
+          padding: 0 0 28px;
+        }
+
+        .stat:last-child {
+          grid-column: 1 / -1;
+        }
+
+        .eyebrow {
+          margin-bottom: 36px;
+          font-size: 10px;
+          letter-spacing: 0.3em;
+        }
+
+        .intro {
+          text-align: center;
+        }
+
+        .name {
+          letter-spacing: -0.07em;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .meteor-rain {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="hero">
+      <div class="meteor-rain" aria-hidden="true"></div>
+      <section class="content" aria-label="Rizqi Sabilla introduction">
+        <p id="eyebrow" class="eyebrow">Rogue System</p>
+        <h1 id="name" class="name" aria-label="Rizqi Sabilla"></h1>
+        <p class="description">Junior Fullstack Web Developer</p>
+        <a
+          class="button"
+          href="https://www.linkedin.com/in/rizqi-sabilla-8b1a97264/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn More!
+        </a>
+      </section>
+      <section class="stats" aria-label="Waktu sejak 23 Juni 2026">
+        <div class="stat">
+          <span id="years" class="stat-value">0</span>
+          <span class="stat-label">Year</span>
+        </div>
+        <div class="stat">
+          <span id="months" class="stat-value">0</span>
+          <span class="stat-label">Month</span>
+        </div>
+        <div class="stat">
+          <span id="days" class="stat-value">0</span>
+          <span class="stat-label">Day</span>
+        </div>
+        <div class="stat">
+          <span id="hours" class="stat-value">0</span>
+          <span class="stat-label">Hour</span>
+        </div>
+        <div class="stat">
+          <span id="minutes" class="stat-value">0</span>
+          <span class="stat-label">Minute</span>
+        </div>
+        <div class="stat">
+          <span id="seconds" class="stat-value">0</span>
+          <span class="stat-label">Second</span>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const name = "Rizqi Sabilla";
+      const nameElement = document.getElementById("name");
+      const eyebrow = document.getElementById("eyebrow");
+      const rotatingLabels = [
+        "Rogue System",
+        "Creative Developer",
+        "Code Architect",
+        "Digital Builder",
+      ];
+
+      nameElement.classList.add("typing");
+
+      const wait = (duration) =>
+        new Promise((resolve) => window.setTimeout(resolve, duration));
+
+      function renderName(letterCount) {
+        nameElement.textContent = "";
+
+        [...name.slice(0, letterCount)].forEach((letter, index) => {
+          const letterElement = document.createElement("span");
+          const isLastName = index > name.indexOf(" ");
+          letterElement.className = `name-letter is-typed${
+            isLastName ? " name-letter--accent" : ""
+          }`;
+          letterElement.textContent = letter === " " ? "\u00a0" : letter;
+          nameElement.appendChild(letterElement);
+        });
+      }
+
+      async function typeNameLoop() {
+        while (true) {
+          for (let letterCount = 1; letterCount <= name.length; letterCount += 1) {
+            renderName(letterCount);
+            await wait(115);
+          }
+
+          await wait(1800);
+
+          for (let letterCount = name.length - 1; letterCount >= 0; letterCount -= 1) {
+            renderName(letterCount);
+            await wait(70);
+          }
+
+          await wait(500);
+        }
+      }
+
+      typeNameLoop();
+
+      const meteorRain = document.querySelector(".meteor-rain");
+      for (let index = 0; index < 18; index += 1) {
+        const meteor = document.createElement("span");
+        meteor.className = "meteor";
+        meteor.style.setProperty("--meteor-left", `${Math.random() * 115 - 10}%`);
+        meteor.style.setProperty("--meteor-length", `${45 + Math.random() * 80}px`);
+        meteor.style.setProperty("--meteor-duration", `${2.5 + Math.random() * 3}s`);
+        meteor.style.setProperty("--meteor-delay", `${Math.random() * 5}s`);
+        meteorRain.appendChild(meteor);
+      }
+
+      let labelIndex = 0;
+      window.setInterval(() => {
+        eyebrow.style.opacity = "0";
+        eyebrow.style.transform = "translateY(-8px)";
+
+        window.setTimeout(() => {
+          labelIndex = (labelIndex + 1) % rotatingLabels.length;
+          eyebrow.textContent = rotatingLabels[labelIndex];
+          eyebrow.style.opacity = "1";
+          eyebrow.style.transform = "translateY(0)";
+        }, 350);
+      }, 2500);
+
+      const startDate = new Date(2026, 5, 23, 0, 0, 0);
+      const timeUnits = [
+        "years",
+        "months",
+        "days",
+        "hours",
+        "minutes",
+        "seconds",
+      ];
+
+      function updateElapsedTime() {
+        const now = new Date();
+        let calendarStart = new Date(startDate);
+        let years = now.getFullYear() - calendarStart.getFullYear();
+
+        calendarStart.setFullYear(calendarStart.getFullYear() + years);
+        if (calendarStart > now) {
+          years -= 1;
+          calendarStart.setFullYear(calendarStart.getFullYear() - 1);
+        }
+
+        let months = now.getMonth() - calendarStart.getMonth();
+        if (now.getDate() < calendarStart.getDate()) months -= 1;
+        if (months < 0) months += 12;
+
+        calendarStart.setMonth(calendarStart.getMonth() + months);
+        const remaining = now.getTime() - calendarStart.getTime();
+        const values = [
+          years,
+          months,
+          Math.floor(remaining / 86400000),
+          Math.floor((remaining % 86400000) / 3600000),
+          Math.floor((remaining % 3600000) / 60000),
+          Math.floor((remaining % 60000) / 1000),
+        ];
+
+        timeUnits.forEach((unit, index) => {
+          document.getElementById(unit).textContent = values[index];
+        });
+      }
+
+      updateElapsedTime();
+      window.setInterval(updateElapsedTime, 1000);
+    </script>
+  </body>
+</html>
