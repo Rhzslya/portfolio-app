@@ -1,0 +1,36 @@
+<!-- Manga theme · Power level. Google Sites: Insert → Embed → Embed code. Suggested block height: ~260px -->
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#FAF7F0;--ink:#111;--red:#E0262B}
+  html,body{margin:0;background:var(--paper);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink)}
+  *{box-sizing:border-box}
+  .wrap{padding:14px}
+  .title{display:inline-block;font-family:Bangers;font-size:1.8rem;letter-spacing:2px;background:var(--ink);color:#fff;padding:2px 16px;transform:rotate(-2deg);margin:0 0 12px}
+  .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .panel{position:relative;border:3px solid var(--ink);background:#fff;padding:14px 16px;overflow:hidden}
+  .panel:nth-child(2){transform:rotate(.8deg)} .panel:nth-child(3){transform:rotate(-.8deg)}
+  .panel:before{content:"";position:absolute;inset:0;background:radial-gradient(var(--ink) 1px,transparent 1.2px) 0 0/6px 6px;opacity:.1}
+  .num{position:relative;font-family:Bangers;font-size:3.2rem;line-height:1;color:var(--red);-webkit-text-stroke:2px var(--ink)}
+  .lbl{position:relative;font-weight:900;font-size:.95rem;margin:4px 0 8px}
+  .jp{position:absolute;right:10px;top:8px;font-weight:900;font-size:.8rem;opacity:.55}
+  .bar{position:relative;height:14px;border:2px solid var(--ink);background:#fff}
+  .fill{height:100%;background:repeating-linear-gradient(-45deg,var(--red) 0 6px,#b81e22 6px 12px);animation:grow 1.2s cubic-bezier(.2,.9,.3,1.1) both}
+  @keyframes grow{from{width:0}}
+  @media (max-width:560px){.row{gap:8px}.panel{padding:10px}.num{font-size:2.2rem}.lbl{font-size:.75rem}.jp{display:none}}
+  @media (prefers-reduced-motion:reduce){.fill{animation:none}}
+</style>
+<div class="wrap">
+  <h2 class="title">POWER LEVEL</h2>
+  <div class="row">
+    <div class="panel"><span class="jp">経験</span><div class="num" data-to="YEARS">0</div><div class="lbl">Years of Experience</div><div class="bar"><div class="fill" style="width:60%"></div></div></div>
+    <div class="panel"><span class="jp">作品</span><div class="num" data-to="8">0</div><div class="lbl">Episodes Shipped</div><div class="bar"><div class="fill" style="width:80%"></div></div></div>
+    <div class="panel"><span class="jp">技術</span><div class="num" data-to="16">0</div><div class="lbl">Techniques Mastered</div><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+  </div>
+</div>
+<script>
+  var START_YEAR=2023;
+  document.querySelectorAll(".num").forEach(function(el){
+    var to=el.dataset.to==="YEARS"?new Date().getFullYear()-START_YEAR:+el.dataset.to,n=0;
+    var t=setInterval(function(){n++;el.textContent=n+"+";if(n>=to)clearInterval(t)},Math.max(40,800/Math.max(to,1)));
+  });
+</script>

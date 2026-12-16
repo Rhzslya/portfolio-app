@@ -1,0 +1,36 @@
+<!-- Manga theme · Skills. Google Sites: Insert → Embed → Embed code. Suggested block height: ~420px desktop -->
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#FAF7F0;--ink:#111;--red:#E0262B}
+  html,body{margin:0;background:var(--paper);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink)}
+  *{box-sizing:border-box}
+  .wrap{padding:14px}
+  .title{display:inline-block;font-family:Bangers;font-size:1.8rem;letter-spacing:2px;background:var(--ink);color:#fff;padding:2px 16px;transform:rotate(-2deg);margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .panel{position:relative;border:3px solid var(--ink);background:#fff;padding:12px 14px 14px}
+  .panel:before{content:"";position:absolute;inset:0;background:radial-gradient(var(--ink) 1px,transparent 1.2px) 0 0/6px 6px;opacity:.08;pointer-events:none}
+  .head{position:relative;display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--ink);margin-bottom:12px;padding-bottom:4px}
+  .head b{font-family:Bangers;font-size:1.5rem;letter-spacing:1.5px;color:var(--red)}
+  .head span{font-weight:900;font-size:.85rem}
+  .icons{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+  .ic{display:flex;flex-direction:column;align-items:center;gap:4px;width:66px;font-size:.72rem;font-weight:700;text-align:center}
+  .ic img{width:48px;height:48px;padding:8px;border:2px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
+  .ic:hover img{transform:translate(-2px,-2px) rotate(-4deg)}
+  @media (max-width:560px){.ic{width:52px;font-size:.62rem}.ic img{width:38px;height:38px;padding:6px}.panel{padding:8px 10px 10px}}
+</style>
+<div class="wrap">
+  <h2 class="title">SPECIAL TECHNIQUES</h2>
+  <div class="grid" id="g"></div>
+</div>
+<script>
+  var B="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
+  var groups=[
+    ["FRONTEND","前衛",[["html5","HTML"],["css3","CSS"],["javascript","JavaScript"],["typescript","TypeScript"],["react","React"],["nextjs","Next.js"],["tailwindcss","Tailwind"],["bootstrap","Bootstrap"]]],
+    ["BACKEND","後衛",[["nodejs","Node.js"],["bun","Bun"],["prisma","Prisma"],["java","Java"]]],
+    ["DATA","記憶",[["mongodb","MongoDB"],["mariadb","MariaDB"],["redis","Redis"],["firebase","Firebase"]]]
+  ];
+  document.getElementById("g").innerHTML=groups.map(function(g){
+    return '<div class="panel"><div class="head"><b>'+g[0]+'</b><span>'+g[1]+'</span></div><div class="icons">'+
+      g[2].map(function(i){return '<div class="ic"><img src="'+B+i[0]+'/'+i[0]+'-original.svg" alt="" loading="lazy">'+i[1]+'</div>'}).join("")+'</div></div>';
+  }).join("");
+</script>

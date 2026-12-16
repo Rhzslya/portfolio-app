@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel RPG portfolio mockup</title>
+<meta name="claude:search" content="Mockup of a Semester 1 employee portfolio for Google Sites, styled as a pixel-art RPG adventure. A world map links to pages such as a character sheet (About Me), Main Quest (role and responsibilities), Party Quests (cross-unit projects), Side Quests, Training Grounds, Trophy Room, Crafted Items and a Save Point reflection. Retro 8-bit sprites, chunky frames, parchment text boxes and evidence chips; filled with sample content.">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1a1c2c;--navy:#29366f;--blue:#3b5dc9;--sky:#41a6f6;--cyan:#73eff7;--grass:#38b764;--teal:#257179;--leaf:#a7f070;--parch:#f4e8cf;--parch2:#e8d6b0;--gold:#ffcd75;--orange:#ef7d57;--red:#b13e53;--gray:#94b0c2;--slate:#566c86;--wood:#8b5a3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--ink);font:21px/1.35 VT323,ui-monospace,monospace;overflow-x:clip}
+svg{image-rendering:pixelated;display:block}
+h1,h2,h3,.px{font-family:"Press Start 2P",monospace;font-weight:400;line-height:1.5}
+a{color:inherit}
+.scroll{overflow-x:auto}
+/* mockup ribbon */
+.ribbon{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--gold);padding:8px 16px;font-size:18px;border-bottom:4px solid var(--ink)}
+.ribbon button{font:inherit;background:var(--parch);border:3px solid var(--ink);padding:6px 10px;min-height:40px;cursor:pointer}
+.ribbon button:focus-visible,nav a:focus-visible,.loc:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+/* google-sites-like header */
+header{background:var(--navy);border-bottom:4px solid var(--ink);color:#fff}
+.bar{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-family:"Press Start 2P";font-size:13px;line-height:1.4}
+.brand small{display:block;color:var(--gold);font-size:9px;margin-top:4px}
+nav{display:flex;gap:4px;max-width:100%}
+nav a{flex:none;font-family:"Press Start 2P";font-size:10px;text-decoration:none;color:#fff;padding:10px;min-height:44px;display:flex;align-items:center;border:3px solid transparent}
+nav a:hover{border-color:var(--sky)}
+nav a[aria-current=page]{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+/* page banner */
+.banner{background:var(--sky);border-bottom:4px solid var(--ink);position:relative;overflow:hidden}
+.banner .in{position:relative;max-width:1180px;margin:0 auto;padding:22px 16px 26px;display:flex;align-items:flex-end;gap:18px}
+.banner .ground{position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,var(--grass) 0 16px,#2f9e57 16px 32px);border-top:4px solid var(--ink)}
+.banner h1{margin:0;font-size:clamp(18px,3.4vw,30px);color:#fff;text-shadow:3px 3px 0 var(--ink)}
+.banner p{margin:6px 0 0;font-size:24px;color:var(--ink)}
+.cloud{position:absolute;opacity:.9}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 40px;display:grid;gap:20px}
+/* frames */
+.frame{background:var(--parch);border:4px solid var(--ink);box-shadow:inset -4px -4px 0 var(--parch2),inset 4px 4px 0 #fff8e8,6px 6px 0 #00000055;padding:18px 20px;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
+.frame.dark{background:var(--navy);color:#fff;box-shadow:inset -4px -4px 0 #1f2a58,inset 4px 4px 0 var(--blue),6px 6px 0 #00000055}
+.frame h2{margin:0 0 12px;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tag{font-family:"Press Start 2P";font-size:8px;background:var(--red);color:#fff;padding:5px 6px;border:2px solid var(--ink)}
+body.notags .tag{display:none}
+.sample{font-size:17px;color:var(--slate);margin:0 0 10px}
+.dark .sample,main>.sample{color:var(--gray)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+dl.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
+dl.kv dt{font-weight:700}dl.kv dd{margin:0}
+ul.list{margin:0;padding-left:20px}ul.list li{margin:4px 0}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--ink);padding:3px 8px;font-size:18px}
+.chip b{color:var(--blue)}
+.badge{display:inline-block;font-family:"Press Start 2P";font-size:8px;padding:5px 6px;border:2px solid var(--ink);vertical-align:middle}
+.badge.sem{background:var(--leaf)}.badge.ctx{background:var(--gray)}
+/* cards */
+.card{background:#fff;border:3px solid var(--ink);padding:14px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:11px}
+.card .row{display:flex;gap:10px;align-items:center}
+.lbl{font-weight:700;color:var(--teal)}
+/* media placeholder */
+figure{margin:0;border:3px solid var(--ink);background:#fff}
+figure .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--sky)}
+figure .pic svg{width:100%;height:100%}
+figure .mask{position:absolute;left:8px;top:8px;background:var(--ink);color:#fff;font-size:16px;padding:2px 6px}
+figure.masked .pic svg{filter:blur(3px)}
+figcaption{padding:6px 10px;font-size:18px;border-top:3px solid var(--ink)}
+/* bars */
+.stat{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;margin:6px 0}
+.meter{height:16px;border:3px solid var(--ink);background:#fff}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--grass) 0 8px,#2f9e57 8px 16px)}
+.dark .meter{background:var(--ink)}
+.hp i{background:repeating-linear-gradient(90deg,var(--red) 0 8px,#93304a 8px 16px)}
+.xp i{background:repeating-linear-gradient(90deg,var(--gold) 0 8px,#e8b35c 8px 16px)}
+/* map */
+.map{position:relative;border:4px solid var(--ink);background:var(--grass)}
+.map svg{width:100%;height:auto}
+.loc{position:absolute;transform:translate(-50%,0);font-family:"Press Start 2P";font-size:9px;background:var(--parch);border:3px solid var(--ink);padding:5px 6px;text-decoration:none;white-space:nowrap;box-shadow:3px 3px 0 #0006}
+.loc:hover{background:var(--gold)}
+.hud{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.menu a{display:flex;gap:10px;align-items:center;background:#fff;border:3px solid var(--ink);padding:10px;text-decoration:none;min-height:56px}
+.menu a:hover{background:var(--gold)}
+.menu b{font-family:"Press Start 2P";font-size:10px;display:block;margin-bottom:4px}
+.menu a>span>span{font-size:18px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:19px}
+th,td{border:3px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-family:"Press Start 2P";font-size:9px;font-weight:400}
+.dialog{background:var(--ink);color:#fff;border:4px solid #fff;outline:4px solid var(--ink);padding:12px 16px;font-size:23px;position:relative}
+.dialog:after{content:"▼";position:absolute;right:12px;bottom:6px;font-size:12px;color:var(--gold);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.check li{list-style:none;margin:6px 0}.check{padding:0}
+.check label{display:flex;gap:10px;align-items:flex-start}
+.check input{width:20px;height:20px;accent-color:var(--grass);flex:none;margin-top:3px}
+footer{border-top:4px solid var(--ink);background:var(--navy);color:#fff;text-align:center;padding:18px 16px;font-size:19px}
+@media(max-width:700px){.loc{display:none}.hud{grid-template-columns:auto minmax(0,1fr)}.hud .hud3{grid-column:1/-1}.frame{padding:14px}.banner .in svg{width:48px;height:auto}}
+@media(prefers-reduced-motion:reduce){.dialog:after{animation:none}}
+@media(max-width:600px){table{font-size:18px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:3px solid var(--ink)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><span><b>Mockup</b> · how the Google Site will look. All names of units, dates, achievements and documents are sample content.</span><button id="tg" type="button" aria-pressed="true">Rubric tags: on</button></div>
+<header><div class="bar"><div class="brand" id="brand"></div><nav class="scroll" id="nav" aria-label="Site pages"></nav></div></header>
+<div class="banner" id="banner"></div>
+<main id="main"></main>
+<footer>Rizqi Sabilla · Employee Portfolio · Semester 1, 2025/2026 · All evidence links open in Google Drive</footer>
+<script>
+{
+/* ---------- pixel sprites ---------- */
+const P={H:"#3b2a20",S:"#f2c49b",K:"#1a1c2c",M:"#b13e53",R:"#b13e53",B:"#3b5dc9",Y:"#ffcd75",P:"#29366f",D:"#5d3a24",G:"#38b764",L:"#a7f070",T:"#8b5a3c",W:"#f4e8cf",O:"#ef7d57",C:"#73eff7",N:"#94b0c2",Q:"#566c86",F:"#ffffff",E:"#257179",V:"#41a6f6"};
+const SP={
+hero:["....HHHH....","...HHHHHH...","..HHHHHHHH..","..HSSSSSSH..","..SSKSSKSS..","..SSSSSSSS..","...SSMMSS...","....SSSS....","..RRBBBBRR..",".SBBBBBBBBS.",".SBBBYYBBBS.",".SBBBBBBBBS.","..BBBBBBBB..","..PP....PP..","..PP....PP..",".DDD....DDD."],
+tree:["...GG...","..GGGG..",".GGLGGG.",".GGGGLG.","GGLGGGGG","GGGGGGLG",".GGGGGG.","...TT...","...TT...","..TTTT.."],
+house:[".....RR.....","....RRRR....","...RRRRRR...","..RRRRRRRR..",".RRRRRRRRRR.","RRRRRRRRRRRR",".WWWWWWWWWW.",".WVVWWWDDWW.",".WVVWWWDDWW.",".WWWWWWDDWW.",".WWWWWWDDWW."],
+castle:["......RR.....","......RRR....","......K......","N.N.NNNNN.N.N","NNNNNNNNNNNNN","NNKNNNNNNNKNN","NNNNNNNNNNNNN","NNNNNDDDNNNNN","NNNNDDDDDNNNN","NNNNDDDDDNNNN"],
+tower:["N.N.N.N","NNNNNNN",".NNNNN.",".NNKNN.",".NNKNN.",".NNNNN.",".NNNNN.",".NNKNN.",".NNNNN.",".NNDNN.",".NDDDN."],
+tent:[".....O.....","....OOO....","...OOWOO...","..OOOWOOO..",".OOOOWOOOO.","OOOOKKKOOOO","OOOKKKKKOOO","OOOKKKKKOOO"],
+chest:[".DDDDDDDD.","DTTTTTTTTD","DTTTTTTTTD","DDDDYYDDDD","DTTTYYTTTD","DTTTTTTTTD","DTTTTTTTTD","DDDDDDDDDD"],
+trophy:["YYYYYYYYYY","Y.YYFYYY.Y","Y.YYFYYY.Y",".YYYYYYYY.","..YYYYYY..","...YYYY...","....YY....","....YY....","..TTTTTT..","..TTTTTT.."],
+crystal:["...C...","..CCC..",".CCFCC.","CCCFCCC","CCFCCCC",".CCCCC.","..CCC..","...C...","..QQQ..",".QQQQQ.","QQQQQQQ"],
+scroll:[".WWWWWW.","WTWWWWTW",".WKKKKW.",".WWWWWW.",".WKKKW..",".WWWWWW.","WTWWWWTW",".WWWWWW."],
+heart:[".RR.RR.","RRRRRRR","RRRRRRR",".RRRRR.","..RRR..","...R..."],
+star:["...Y...","...Y...","YYYYYYY",".YYYYY.","..YYY..",".YY.YY.","Y.....Y"],
+book:["BBBBBBB.","BFFFFFBK","BFKKKFBK","BFFFFFBK","BFKKFFBK","BFFFFFBK","BBBBBBBK",".KKKKKKK"],
+sword:[".......N","......NN",".....NN.","....NN..","Y..NN...",".YNN....","..Y.....",".D.Y...."],
+cloud:["...FFFF.....","..FFFFFF.FF.",".FFFFFFFFFFF","FFFFFFFFFFFF"]
+};
+function rects(rows,pal,ox=0,oy=0){let r="";rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];if(c==="."){x++;continue}let w=1;while(row[x+w]===c)w++;r+=`<rect x="${ox+x}" y="${oy+y}" width="${w}" height="1" fill="${pal[c]}"/>`;x+=w}});return r}
+function spr(name,scale=3,pal=P){const rows=SP[name],w=rows[0].length,h=rows.length;return `<svg viewBox="0 0 ${w} ${h}" width="${w*scale}" height="${h*scale}" shape-rendering="crispEdges" aria-hidden="true">${rects(rows,pal)}</svg>`}
+const roof=c=>Object.assign({},P,{R:c});
+
+/* ---------- pages ---------- */
+const pages=[
+ {id:"home",nav:"Home",title:"World Map",sub:"Choose a location to explore my Semester 1 journey",icon:"hero"},
+ {id:"about",nav:"About Me",title:"Character Sheet",sub:"Who I am, what I do and how I grow",icon:"house",tag:"A.1–A.7"},
+ {id:"main-quest",nav:"Main Quest",title:"Main Quest",sub:"Role & Responsibilities",icon:"castle",tag:"D.1"},
+ {id:"party",nav:"Party Quests",title:"Party Quests",sub:"Cross-unit Projects",icon:"house",pal:roof("#3b5dc9"),tag:"D.2"},
+ {id:"side",nav:"Others",title:"Side Quests",sub:"Additional Duties & PIC Roles (Others)",icon:"tent",tag:"D.3"},
+ {id:"training",nav:"Training",title:"Training Grounds",sub:"Professional Development",icon:"tower",tag:"D.4"},
+ {id:"trophy",nav:"Appreciation",title:"Trophy Room",sub:"Awards & Appreciation",icon:"trophy",tag:"D.5"},
+ {id:"crafted",nav:"Original Works",title:"Crafted Items",sub:"Original works: purpose & benefit",icon:"chest",tag:"Check 3"},
+ {id:"save",nav:"Reflection",title:"Save Point",sub:"Reflection & next-semester plan",icon:"crystal",tag:"Check 8"}
+];
+const byId=Object.fromEntries(pages.map(p=>[p.id,p]));
+const T=t=>`<span class="tag">${t}</span>`;
+const S=`<p class="sample">Sample content: replace with your own.</p>`;
+const ev=(type,date)=>`<span class="chip">${spr("scroll",2)}<span><b>${type}</b> · ${date} · Open in Drive ▸</span></span>`;
+const per=(ctx)=>ctx?`<span class="badge ctx">Context · ${ctx}</span>`:`<span class="badge sem">Semester 1</span>`;
+function scene(seed){const sky=["#41a6f6","#73eff7","#ef7d57"][seed%3];return `<svg viewBox="0 0 64 36" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges"><rect width="64" height="36" fill="${sky}"/><rect y="24" width="64" height="12" fill="#38b764"/>${rects(SP.house,roof(["#b13e53","#3b5dc9","#ef7d57"][seed%3]),6+seed*7%20,13)}${rects(SP.tree,P,44,14)}${rects(SP.hero,P,30-seed%3*4,18)}${rects(SP.cloud,P,8+seed*5%30,3)}</svg>`}
+const fig=(act,date,role,masked)=>`<figure class="${masked?"masked":""}"><div class="pic">${scene(act.length%5)}${masked?'<span class="mask">Student faces blurred</span>':""}</div><figcaption><b>${act}</b><br>${date} · My role: ${role}</figcaption></figure>`;
+const sec=(title,tag,body,cls="")=>`<section class="frame ${cls}"><h2>${title}${tag?T(tag):""}</h2>${body}</section>`;
+
+const views={
+home(){
+  const locs=[["about","house",roof("#b13e53"),10,8],["main-quest","castle",P,68,4],["party","house",roof("#3b5dc9"),122,8],["save","crystal",P,147,28],["side","tent",P,16,54],["training","tower",P,61,52],["trophy","trophy",P,98,58],["crafted","chest",P,134,62]];
+  let map=`<rect width="160" height="90" fill="#38b764"/>`;
+  for(let i=0;i<70;i++){const x=(i*37)%158,y=(i*53)%88;map+=`<rect x="${x}" y="${y}" width="2" height="1" fill="#2f9e57"/>`}
+  map+=`<rect x="76" y="66" width="18" height="16" fill="#41a6f6"/><rect x="74" y="68" width="22" height="12" fill="#41a6f6"/><rect x="78" y="69" width="6" height="1" fill="#73eff7"/><rect x="85" y="75" width="5" height="1" fill="#73eff7"/>`;
+  const road="#e8d6b0";
+  map+=`<rect x="8" y="36" width="146" height="4" fill="${road}"/>`;
+  [[15,20,16],[73,14,22],[127,20,16],[150,40,-4],[21,40,14],[63,40,12],[102,40,18],[138,40,22]].forEach(([x,y,h])=>{map+=`<rect x="${x}" y="${h<0?y+h:y}" width="4" height="${Math.abs(h)}" fill="${road}"/>`});
+  [[2,4],[30,6],[44,14],[98,4],[110,20],[2,60],[40,62],[50,74],[120,48],[150,74],[86,46],[34,22],[140,4]].forEach(([x,y])=>map+=rects(SP.tree,P,x,y));
+  locs.forEach(([id,s,pal,x,y])=>map+=rects(SP[s],pal,x,y));
+  map+=rects(SP.hero,P,84,27);
+  const labels=locs.map(([id,s,pal,x,y])=>{const h=SP[s].length,w=SP[s][0].length;return `<a class="loc" href="#${id}" style="left:${(x+w/2)/1.6}%;top:${(y+h+1)/0.9}%">${byId[id].title}</a>`}).join("");
+  const menu=pages.slice(1).map(p=>`<a href="#${p.id}">${spr(p.icon,3,p.pal||P)}<span><b>${p.title}</b><span>${p.sub}${p.tag?" · "+T(p.tag):""}</span></span></a>`).join("");
+  return `
+  <section class="frame dark"><div class="hud">
+    <div>${spr("hero",5)}</div>
+    <div><h2 style="margin:0 0 6px;font-size:15px">Rizqi Sabilla</h2><div>Class: Web Developer · IT Team</div><div style="color:var(--gold)">Lv. 3 · Semester 1, 2025/2026</div></div>
+    <div class="hud3"><div class="stat"><span>Semester</span><span class="meter hp"><i style="width:100%"></i></span><span>6/6</span></div><div class="stat"><span>Quests logged</span><span class="meter xp"><i style="width:88%"></i></span><span>8/9</span></div></div>
+  </div></section>
+  <div class="dialog">Welcome, assessor! Each location on the map is one menu of this portfolio. Every achievement comes with evidence you can open in Google Drive.</div>
+  <div class="map"><svg viewBox="0 0 160 90" shape-rendering="crispEdges" role="img" aria-label="Pixel world map with eight locations">${map}</svg>${labels}</div>
+  ${sec("Quest menu","",`<div class="menu">${menu}</div>`)}
+  <details class="frame"><summary>Before you submit: assessor-ready checklist (mockup only, not shown on the real site)</summary>
+   <ul class="check">${["Every achievement has evidence (SK, assignment letter, report, certificate…)","Photos and videos are captioned with activity, date and my role","Original works explain their purpose and benefit","Menu, folder and file names are consistent; every link opens the right file","Everything is from Semester 1; older items are marked “Context”","All links open in an Incognito window (Drive sharing: anyone in the organisation / with the link)","Student, family and internal data are blurred or access-restricted","Reflection covers wins, challenges, lessons and next-semester plan"].map((t,i)=>`<li><label><input type="checkbox"> <span>${T("Check "+(i+1))} ${t}</span></label></li>`).join("")}</ul></details>`;
+},
+about(){
+  return `<div class="grid2">
+  ${sec("Portrait","A.2",`<div class="row" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="border:4px solid var(--ink);background:var(--sky);padding:10px">${spr("hero",7)}</div><p style="margin:0;flex:1 1 180px">Replace the sprite with a clear, professional photo: plain background, shoulders up, good light. Keep the pixel frame around it.</p></div>`)}
+  ${sec("Identity","A.1",S+`<dl class="kv"><dt>Full name</dt><dd>Rizqi Sabilla</dd><dt>Education</dt><dd>Bachelor of Computer Science (S.Kom), Informatics, 2024</dd><dt>Background</dt><dd>Software engineer since 2023; full-stack web with TypeScript, React, Next.js, Node.js and Bun</dd><dt>Certifications</dt><dd>Web Developer Fundamentals (2024) ${per("2024")}</dd></dl>`)}
+  </div>
+  ${sec("Class & equipment","A.3",S+`<dl class="kv"><dt>Job title</dt><dd>Web Developer</dd><dt>Unit</dt><dd>IT Team</dd></dl><p style="margin:12px 0 4px" class="lbl">Main responsibilities</p><ul class="list"><li>Build and maintain the school's internal web applications</li><li>Turn requests from other units into working tools</li><li>Keep systems secure, backed up and documented</li><li>Support staff in using the tools we build</li></ul>`)}
+  <div class="grid2">
+  ${sec("Stats & skill tree","A.5",S+`${[["Problem solving",90],["Web development",85],["Communication",70],["Teamwork",80],["Time management",75]].map(([n,v])=>`<div class="stat"><span>${n}</span><span class="meter"><i style="width:${v}%"></i></span><span>${v/10}</span></div>`).join("")}
+   <p class="lbl" style="margin:12px 0 4px">Character traits, in practice</p><ul class="list"><li><b>Curious:</b> learned Hono and Bun to speed up the service tracking app.</li><li><b>Detail-minded:</b> wrote a checklist that cut deployment errors.</li><li><b>Patient helper:</b> ran 1-on-1 sessions so staff could use the new form system.</li></ul>`)}
+  ${sec("Side hobbies","A.4",S+`<div class="grid3" style="grid-template-columns:1fr">${[["Making small games","Practises UX thinking and clean state logic I reuse in work apps.","star"],["Anime & illustration","Trains my eye for layout and colour in interfaces.","book"],["Futsal with colleagues","Builds trust that makes cross-unit work smoother.","heart"]].map(([h,w,i])=>`<div class="card"><div class="row">${spr(i,3)}<h3>${h}</h3></div><div><span class="lbl">Supports my role:</span> ${w}</div></div>`).join("")}</div>`)}
+  </div>
+  ${sec("Semester 1 loot","A.6",S+`<div class="grid3">${[["Launched the service tracking app","Used daily by 3 units; request handling time down from 2 days to same-day.","Launch report","12 Sep 2025"],["Migrated 4 legacy forms to one web system","No more paper re-typing; data now searchable.","Assignment letter","3 Oct 2025"],["Zero downtime during the admissions period","Monitoring and backups set up before the peak week.","Uptime report","28 Nov 2025"]].map(([t,d,e,dt])=>`<div class="card"><div class="row">${spr("star",3)}<h3>${t}</h3></div><div>${d}</div><div>${per()}</div><div class="chips">${ev(e,dt)}</div></div>`).join("")}</div>`)}
+  ${sec("Level-up log","A.7",S+`<div class="scroll"><table class="stack"><thead><tr><th>Activity</th><th>When</th><th>Result</th><th>Evidence</th></tr></thead><tbody>${[["Online course: backend architecture","Aug–Oct 2025","Restructured the app API; fewer bugs per release","Certificate"],["Weekly side project (TacSkills game)","Jul–Dec 2025","Shipped a playable game; reused animation patterns at work","Live link"],["Reading group on UI design","Monthly","New layout guidelines for internal tools","Notes"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${ev(r[3],"2025")}</td></tr>`).join("")}</tbody></table></div>`)}`;
+},
+"main-quest"(){
+  return `${sec("Quest briefing","D.1",S+`<div class="grid2"><dl class="kv"><dt>Unit</dt><dd>IT Team</dd><dt>Reports to</dt><dd>Head of IT</dd><dt>Period</dt><dd>July – December 2025 ${per()}</dd></dl><div class="dialog" style="font-size:16px">Main quest: keep the school's web tools running and build the ones other units need.</div></div>`)}
+  ${sec("Quest objectives","",`<div class="grid3">${[["Build internal web apps","Planned with each unit, built in 2-week sprints, demoed before launch.","3 apps live, 1 in testing","Sprint reports","Jul–Dec 2025"],["Maintain & secure systems","Weekly updates, nightly backups, access review each month.","0 data-loss incidents","Maintenance log","Monthly"],["Support staff","Help-desk channel, short video guides, 1-on-1 sessions.","48 requests solved, avg. 1 day","Help-desk report","Dec 2025"]].map(([t,how,res,e,d])=>`<div class="card"><div class="row">${spr("sword",3)}<h3>${t}</h3></div><div><span class="lbl">How:</span> ${how}</div><div><span class="lbl">Result:</span> ${res}</div><div class="chips">${ev(e,d)}</div></div>`).join("")}</div>`)}
+  ${sec("Field photos","",`<div class="grid3">${fig("Service app launch briefing","12 Sep 2025","Presenter",false)}${fig("Staff training on the new form system","8 Oct 2025","Trainer",true)}${fig("Server room maintenance","15 Nov 2025","Technician",false)}</div>`)}`;
+},
+party(){
+  return `${S}<div class="grid2">${[["Admissions registration portal","Admissions · Finance","Lead developer","Built the online form and payment-status page; set up email notifications.","Registration processed fully online; front-desk queue shorter","Project proposal","Aug 2025"],["Event check-in system","Student Affairs · Marketing","Developer & on-site support","QR check-in and live attendance board for the open day.","~400 visitors checked in without paper lists","Event report","Oct 2025"]].map(([t,units,role,con,res,e,d])=>sec(t,"D.2",`<dl class="kv"><dt>Party</dt><dd>${units}</dd><dt>My role</dt><dd>${role}</dd><dt>Contribution</dt><dd>${con}</dd><dt>Outcome</dt><dd>${res}</dd></dl><div class="chips">${ev(e,d)}${ev("Photos","2025")}</div><div style="margin-top:12px">${fig(t,d,role,true)}</div>`)).join("")}</div>`;
+},
+side(){
+  return `${S}<div class="grid2">${[["PIC: Digital Literacy Week","Person in charge","Planned the schedule, booked speakers, ran the online sign-up.","4 sessions, 120 participants","Assignment letter","Nov 2025"],["Committee: Year-end Celebration","Documentation team","Photo and video coverage; edited the recap video.","Recap video shared with all staff","Committee SK","Dec 2025"]].map(([t,role,con,res,e,d])=>sec(t,"D.3",`<div class="row" style="display:flex;gap:12px;align-items:center;margin-bottom:8px">${spr("tent",3)}<span>${per()}</span></div><dl class="kv"><dt>Role</dt><dd>${role}</dd><dt>Contribution</dt><dd>${con}</dd><dt>Result</dt><dd>${res}</dd></dl><div class="chips">${ev(e,d)}</div><div style="margin-top:12px">${fig(t,d,role,true)}</div>`)).join("")}</div>`;
+},
+training(){
+  return sec("Training log","D.4",S+`<div class="scroll"><table class="stack"><thead><tr><th>Training</th><th>Organiser</th><th>Date</th><th>Proof</th><th>Applied at work</th></tr></thead><tbody>${[["Cybersecurity awareness workshop","Internal HR","Aug 2025","Certificate","Added 2-factor login to the staff portal"],["Google Workspace admin seminar","External","Sep 2025","Certificate + assignment letter","Cleaned up Drive sharing so links work for assessors"],["Agile project management","Online course","Oct 2025","Certificate","2-week sprints with demo days for every unit"],["Accessibility for the web","Webinar","Nov 2025","Attendance letter","Better contrast and keyboard support in forms"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${ev(r[3],r[2])}</td><td>${r[4]}</td></tr>`).join("")}</tbody></table></div>`);
+},
+trophy(){
+  return `${S}<div class="grid3">${[["Certificate of Appreciation","From the Principal, for the registration portal","Nov 2025"],["Shoutout in the staff newsletter","“Thanks to IT for a smooth open day”","Oct 2025"],["Thank-you letter","From the Finance unit, for faster payment checks","Dec 2025"]].map(([t,d,dt])=>sec(t,"D.5",`<div style="display:flex;justify-content:center;background:var(--navy);border:3px solid var(--ink);padding:16px">${spr("trophy",6)}</div><p style="margin:10px 0 0">${d}</p><div class="chips">${ev("Scan",dt)}</div>`)).join("")}</div>`;
+},
+crafted(){
+  return `${S}<div class="grid2">${[["Sinari","Store management & live service tracking","Gives staff and customers one place to see the status of every request.","Fewer status calls; invoices generated automatically."],["Staff form system","One web form system instead of paper","Removes re-typing from paper to spreadsheets.","Data searchable; approvals faster."],["TacSkills","A tic-tac-toe game with special skills","Personal project to practise animation and game logic.","Patterns reused in work dashboards."],["IT how-to video series","Short screen recordings","Lets staff solve common issues alone.","Fewer repeat help-desk tickets."]].map(([t,what,why,benefit])=>sec(t,"Check 3",`<div class="row" style="display:flex;gap:12px;align-items:center;margin-bottom:8px">${spr("chest",3)}<b>${what}</b></div><dl class="kv"><dt>Purpose</dt><dd>${why}</dd><dt>Benefit</dt><dd>${benefit}</dd></dl><div class="chips">${ev("Live link","2025")}${ev("Screenshots","2025")}</div>`)).join("")}</div>`;
+},
+save(){
+  return `<div class="dialog">Your progress has been saved. Here is what this semester taught me.</div>${S}<div class="grid4">${[["Wins","star","Three apps went live and are used every day.|Other units now ask IT early, not at the last minute."],["Challenges","sword","Too many requests at once in September.|Some staff were hesitant to switch from paper."],["Lessons","book","Short demos convince people faster than documents.|A request form with priorities protects focus."],["Next semester plan","crystal","Publish a request roadmap each month.|Finish the parent-facing status page.|Earn a cloud certification."]].map(([t,i,items])=>sec(`${spr(i,3)} ${t}`,"",`<ul class="list">${items.split("|").map(x=>`<li>${x}</li>`).join("")}</ul>`)).join("")}</div>`;
+}
+};
+
+const nav=document.getElementById("nav"),main=document.getElementById("main"),banner=document.getElementById("banner");
+document.getElementById("brand").innerHTML=`${spr("hero",2)}<span>Rizqi's Quest<small>Semester 1 · 2025/2026</small></span>`;
+nav.innerHTML=pages.map(p=>`<a href="#${p.id}" data-id="${p.id}">${p.nav}</a>`).join("");
+function show(){
+  const id=byId[location.hash.slice(1)]?location.hash.slice(1):"home",p=byId[id];
+  nav.querySelectorAll("a").forEach(a=>{if(a.dataset.id===id){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"nearest"})}else a.removeAttribute("aria-current")});
+  banner.innerHTML=`<div class="cloud" style="left:8%;top:10px">${spr("cloud",4)}</div><div class="cloud" style="right:12%;top:26px">${spr("cloud",3)}</div><div class="ground"></div><div class="in">${spr(p.icon,5,p.pal||P)}<div><h1>${p.title}</h1><p>${p.sub}${p.tag?" "+T(p.tag):""}</p></div></div>`;
+  main.innerHTML=views[id]();
+  main.querySelectorAll("table.stack").forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
+  document.title=(id==="home"?"":p.title+" · ")+"Pixel RPG portfolio mockup";
+}
+const tg=document.getElementById("tg");
+tg.addEventListener("click",()=>{const off=document.body.classList.toggle("notags");tg.textContent="Rubric tags: "+(off?"off":"on");tg.setAttribute("aria-pressed",String(!off))});
+window.addEventListener("hashchange",()=>{show();window.scrollTo(0,0)});
+show();
+}
+</script>
+</body>
+</html>

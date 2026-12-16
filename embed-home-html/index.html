@@ -3,8 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rizqi Sabilla — Rogue System</title>
+    <title>Rizqi Sabilla</title>
     <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
       :root {
         color-scheme: dark;
         --background: #070606;
@@ -12,6 +14,9 @@
         --muted: #9ca3af;
         --amber: #d97706;
         --amber-light: #f59e0b;
+        --font-display: "Space Grotesk", Arial, sans-serif;
+        --font-body: "Inter", Arial, sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
       }
 
       * {
@@ -29,7 +34,7 @@
 
       body {
         overflow-x: hidden;
-        font-family: Arial, Helvetica, sans-serif;
+        font-family: var(--font-body);
       }
 
       .hero {
@@ -63,13 +68,15 @@
 
       .stats {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0;
         width: min(100%, 900px);
-        margin: 40px auto 0;
-        padding: 0 24px 40px;
+        margin: 72px auto 0;
+        padding: 18px 0;
+        border-top: 1px solid rgba(245, 158, 11, 0.28);
+        border-bottom: 1px solid rgba(245, 158, 11, 0.28);
         color: var(--text);
-        background: transparent;
+        background: rgba(255, 255, 255, 0.025);
       }
 
       .stats-heading {
@@ -84,41 +91,35 @@
       }
 
       .stat {
-        min-height: 132px;
-        padding: 24px 18px;
-        border: 1px solid rgba(245, 158, 11, 0.2);
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.025);
+        min-height: 88px;
+        padding: 8px 18px;
         text-align: center;
+      }
+
+      .stat + .stat {
+        border-left: 1px solid rgba(245, 158, 11, 0.24);
       }
 
       .stat-value {
         display: block;
         color: var(--text);
-        font-size: clamp(22px, 4vw, 38px);
+        font-size: clamp(24px, 4vw, 42px);
         font-weight: 700;
+        letter-spacing: -0.06em;
         line-height: 1.2;
+        font-family: var(--font-mono);
       }
 
       .stat-label {
         display: block;
-        margin-top: 12px;
+        margin-top: 7px;
         color: var(--muted);
-        font-size: 12px;
-        line-height: 1.5;
-      }
-
-      .eyebrow {
-        min-height: 20px;
-        margin: 0 0 42px;
-        color: var(--amber-light);
-        font-size: 13px;
+        font-size: 10px;
         font-weight: 700;
-        letter-spacing: 0.42em;
+        letter-spacing: 0.16em;
+        line-height: 1.5;
         text-transform: uppercase;
-        transition:
-          opacity 0.35s ease,
-          transform 0.35s ease;
+        font-family: var(--font-mono);
       }
 
       .intro {
@@ -138,6 +139,8 @@
         line-height: 1.05;
         letter-spacing: -0.06em;
         white-space: nowrap;
+        font-family: var(--font-display);
+        font-weight: 700;
       }
 
       .name-letter {
@@ -182,9 +185,14 @@
         height: var(--meteor-length);
         opacity: 0;
         transform: translateY(0);
-        background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.95));
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(255, 255, 255, 0.95)
+        );
         filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
-        animation: meteor-fall var(--meteor-duration) linear var(--meteor-delay) infinite;
+        animation: meteor-fall var(--meteor-duration) linear var(--meteor-delay)
+          infinite;
       }
 
       .description {
@@ -194,36 +202,39 @@
         font-size: clamp(16px, 2vw, 20px);
         line-height: 1.8;
         animation: fade-up 0.8s ease 0.7s both;
+        font-family: var(--font-body);
       }
 
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: 38px;
-        padding: 14px 30px;
-        border-radius: 6px;
-        color: white;
-        background: var(--amber);
-        font-size: 15px;
+      .side-navigation {
+        position: fixed;
+        z-index: 2;
+        top: 50%;
+        right: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        transform: translateY(-50%);
+      }
+
+      .side-navigation a {
+        color: var(--muted);
+        font-size: 16px;
         font-weight: 700;
+        letter-spacing: 0.16em;
         text-decoration: none;
+        text-orientation: upright;
+        text-transform: uppercase;
+        font-family: var(--font-mono);
+        writing-mode: vertical-rl;
         transition:
-          color 0.3s ease,
-          background 0.3s ease,
-          transform 0.3s ease;
-        animation: fade-up 0.8s ease 0.9s both;
+          color 0.25s ease,
+          transform 0.25s ease;
       }
 
-      .button:hover {
-        color: var(--background);
-        background: var(--amber-light);
+      .side-navigation a:hover,
+      .side-navigation a:focus-visible {
+        color: var(--amber-light);
         transform: translateY(-3px);
-      }
-
-      .button:focus-visible {
-        outline: 2px solid var(--amber-light);
-        outline-offset: 4px;
       }
 
       @keyframes fade-up {
@@ -277,17 +288,15 @@
         .stats {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           margin-top: 32px;
-          padding: 0 0 28px;
+          padding: 12px 0;
         }
 
-        .stat:last-child {
-          grid-column: 1 / -1;
+        .stat:nth-child(odd) {
+          border-left: 0;
         }
 
-        .eyebrow {
-          margin-bottom: 36px;
-          font-size: 10px;
-          letter-spacing: 0.3em;
+        .stat:nth-child(n + 3) {
+          border-top: 1px solid rgba(245, 158, 11, 0.24);
         }
 
         .intro {
@@ -296,6 +305,11 @@
 
         .name {
           letter-spacing: -0.07em;
+        }
+
+        .side-navigation {
+          right: 12px;
+          gap: 14px;
         }
       }
 
@@ -319,17 +333,8 @@
     <main class="hero">
       <div class="meteor-rain" aria-hidden="true"></div>
       <section class="content" aria-label="Rizqi Sabilla introduction">
-        <p id="eyebrow" class="eyebrow">Rogue System</p>
         <h1 id="name" class="name" aria-label="Rizqi Sabilla"></h1>
         <p class="description">Junior Fullstack Web Developer</p>
-        <a
-          class="button"
-          href="https://www.linkedin.com/in/rizqi-sabilla-8b1a97264/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn More!
-        </a>
       </section>
       <section class="stats" aria-label="Waktu sejak 23 Juni 2026">
         <div class="stat">
@@ -359,16 +364,14 @@
       </section>
     </main>
 
+    <nav class="side-navigation" aria-label="Portfolio navigation">
+      <a href="profile.html">Profile</a>
+      <a href="employee.html">Employee</a>
+    </nav>
+
     <script>
       const name = "Rizqi Sabilla";
       const nameElement = document.getElementById("name");
-      const eyebrow = document.getElementById("eyebrow");
-      const rotatingLabels = [
-        "Rogue System",
-        "Creative Developer",
-        "Code Architect",
-        "Digital Builder",
-      ];
 
       nameElement.classList.add("typing");
 
@@ -391,14 +394,22 @@
 
       async function typeNameLoop() {
         while (true) {
-          for (let letterCount = 1; letterCount <= name.length; letterCount += 1) {
+          for (
+            let letterCount = 1;
+            letterCount <= name.length;
+            letterCount += 1
+          ) {
             renderName(letterCount);
             await wait(115);
           }
 
           await wait(1800);
 
-          for (let letterCount = name.length - 1; letterCount >= 0; letterCount -= 1) {
+          for (
+            let letterCount = name.length - 1;
+            letterCount >= 0;
+            letterCount -= 1
+          ) {
             renderName(letterCount);
             await wait(70);
           }
@@ -410,28 +421,32 @@
       typeNameLoop();
 
       const meteorRain = document.querySelector(".meteor-rain");
+      const meteorClockStart = 1700000000000;
+      const meteorElapsed = (Date.now() - meteorClockStart) / 1000;
+      const meteorRandom = (index, salt) => {
+        const value = Math.sin(index * 91.17 + salt * 17.31) * 43758.5453;
+        return value - Math.floor(value);
+      };
+
       for (let index = 0; index < 18; index += 1) {
         const meteor = document.createElement("span");
         meteor.className = "meteor";
-        meteor.style.setProperty("--meteor-left", `${Math.random() * 115 - 10}%`);
-        meteor.style.setProperty("--meteor-length", `${45 + Math.random() * 80}px`);
-        meteor.style.setProperty("--meteor-duration", `${2.5 + Math.random() * 3}s`);
-        meteor.style.setProperty("--meteor-delay", `${Math.random() * 5}s`);
+        const duration = 2.5 + meteorRandom(index, 2) * 3;
+        meteor.style.setProperty(
+          "--meteor-left",
+          `${meteorRandom(index, 1) * 115 - 10}%`,
+        );
+        meteor.style.setProperty(
+          "--meteor-length",
+          `${45 + meteorRandom(index, 3) * 80}px`,
+        );
+        meteor.style.setProperty("--meteor-duration", `${duration}s`);
+        meteor.style.setProperty(
+          "--meteor-delay",
+          `${-(meteorElapsed % duration)}s`,
+        );
         meteorRain.appendChild(meteor);
       }
-
-      let labelIndex = 0;
-      window.setInterval(() => {
-        eyebrow.style.opacity = "0";
-        eyebrow.style.transform = "translateY(-8px)";
-
-        window.setTimeout(() => {
-          labelIndex = (labelIndex + 1) % rotatingLabels.length;
-          eyebrow.textContent = rotatingLabels[labelIndex];
-          eyebrow.style.opacity = "1";
-          eyebrow.style.transform = "translateY(0)";
-        }, 350);
-      }, 2500);
 
       const startDate = new Date(2026, 5, 23, 0, 0, 0);
       const timeUnits = [

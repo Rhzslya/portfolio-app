@@ -1,0 +1,21 @@
+<!-- Google Sites: Insert → Embed → Embed code. Suggested block height: ~170px -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#070606;font-family:Geist,system-ui,sans-serif}
+  .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:20px}
+  .stat{display:flex;align-items:center;gap:14px;padding:14px 22px;border:1px solid #27272a;border-radius:10px;min-width:180px}
+  .num{color:#fff;font-weight:700;font-size:clamp(2rem,5vw,3rem)}
+  .lbl{color:#9ca3af;font-size:.95rem;line-height:1.3}
+</style>
+<div class="stats">
+  <div class="stat"><span class="num" data-to="YEARS">0</span><span class="lbl">Years of<br>Experience</span></div>
+  <div class="stat"><span class="num" data-to="8">0</span><span class="lbl">Featured<br>Projects</span></div>
+  <div class="stat"><span class="num" data-to="11">0</span><span class="lbl">Core<br>Technologies</span></div>
+</div>
+<script>
+  var START_YEAR=2023; // same as ExperienceBox in the Next.js app
+  document.querySelectorAll(".num").forEach(function(el){
+    var to=el.dataset.to==="YEARS"?new Date().getFullYear()-START_YEAR:+el.dataset.to,n=0;
+    var t=setInterval(function(){n++;el.textContent=n+"+";if(n>=to)clearInterval(t)},Math.max(40,800/Math.max(to,1)));
+  });
+</script>

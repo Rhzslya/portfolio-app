@@ -1,0 +1,33 @@
+<!-- Google Sites: Insert → Embed → Embed code. Suggested block height: ~420px -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#070606;font-family:Geist,system-ui,sans-serif}
+  .hero{position:relative;min-height:400px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px 20px;box-sizing:border-box;overflow:hidden}
+  .grid{position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+    background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at center,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 10%,transparent 75%)}
+  .hello{position:relative;color:#d97706;font-weight:700;font-size:clamp(1.1rem,2.5vw,1.5rem);margin:0}
+  h1{position:relative;color:#e5e7eb;font-weight:700;font-size:clamp(2.4rem,7vw,5rem);margin:.15em 0}
+  .sub{position:relative;color:#d1d5db;font-size:clamp(1rem,2vw,1.2rem);max-width:640px;line-height:1.7;margin:0}
+  .tag{position:relative;color:#9ca3af;margin-top:14px;min-height:1.5em;font-size:.95rem}
+  .tag b{color:#d97706;font-weight:500;transition:opacity .4s}
+  .btns{position:relative;display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;justify-content:center}
+  a.btn{padding:10px 22px;border-radius:6px;font-weight:600;text-decoration:none;transition:.25s}
+  a.primary{background:#d97706;color:#fff} a.primary:hover{color:#000}
+  a.ghost{border:1px solid #d97706;color:#d97706} a.ghost:hover{background:#d97706;color:#000}
+</style>
+<section class="hero">
+  <div class="grid"></div>
+  <p class="hello">Hello I&rsquo;m</p>
+  <h1>Rizqi Sabilla</h1>
+  <p class="sub">Junior Software Engineer focused on building scalable, high-performance web applications.</p>
+  <p class="tag">&mdash; <b id="w">Code. Create. Conquer.</b></p>
+  <div class="btns">
+    <a class="btn primary" href="https://www.linkedin.com/in/rizqi-sabilla-8b1a97264/" target="_blank" rel="noopener">Learn More!</a>
+    <a class="btn ghost" href="https://cdn.jsdelivr.net/gh/Rhzslya/portfolio-app@main/public/resume/rizqisabilla.pdf" target="_blank" rel="noopener">Download CV</a>
+  </div>
+</section>
+<script>
+  var words=["Code. Create. Conquer.","Beyond Reality","Building the Future, One Line at a Time.","Innovate & Elevate","Code Beyond Limits","Dream. Code. Achieve."],i=0,el=document.getElementById("w");
+  setInterval(function(){el.style.opacity=0;setTimeout(function(){i=(i+1)%words.length;el.textContent=words[i];el.style.opacity=1},400)},3000);
+</script>

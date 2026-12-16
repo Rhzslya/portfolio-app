@@ -1,0 +1,59 @@
+<!-- Manga theme · Project episodes. Google Sites: Insert → Embed → Embed code. Suggested block height: ~1700px for all 8 (desktop) -->
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#FAF7F0;--ink:#111;--red:#E0262B}
+  html,body{margin:0;background:var(--paper);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink)}
+  *{box-sizing:border-box}
+  .wrap{padding:14px}
+  .title{display:inline-block;font-family:Bangers;font-size:1.8rem;letter-spacing:2px;background:var(--ink);color:#fff;padding:2px 16px;transform:rotate(-2deg);margin:0 0 14px}
+  .page{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;grid-auto-flow:dense}
+  .p{position:relative;display:flex;flex-direction:column;border:3px solid var(--ink);background:#fff;color:inherit;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+  .p:hover{transform:translate(-3px,-3px) rotate(0deg)!important;box-shadow:9px 9px 0 var(--ink)}
+  .s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}.s6{grid-column:span 6}
+  .shot{position:relative;overflow:hidden;border-bottom:3px solid var(--ink);flex:1;min-height:240px;background:#eee}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;filter:grayscale(1) contrast(1.15);transition:filter .3s,transform .4s}
+  .p:hover .shot img{filter:none;transform:scale(1.04)}
+  .shot:after{content:"";position:absolute;inset:0;background:radial-gradient(var(--ink) 1px,transparent 1.2px) 0 0/5px 5px;opacity:.18;transition:opacity .3s;pointer-events:none}
+  .p:hover .shot:after{opacity:0}
+  .ep{position:absolute;z-index:2;top:8px;left:8px;z-index:1;background:var(--red);color:#fff;font-family:Bangers;font-size:1.1rem;letter-spacing:1.5px;padding:1px 10px;border:2px solid var(--ink)}
+  .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+  h3{font-family:Bangers;font-weight:400;font-size:1.6rem;letter-spacing:1.5px;margin:0;line-height:1}
+  .cap{background:var(--paper);border:2px solid var(--ink);padding:6px 10px;font-size:.86rem;line-height:1.5;margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-size:.7rem;font-weight:900;text-transform:uppercase;border:2px solid var(--ink);padding:0 6px;background:#fff}
+  .go{font-family:Bangers;font-size:1.1rem;letter-spacing:1.5px;color:var(--red);align-self:flex-end}
+  @media (max-width:720px){.shot{flex:none;aspect-ratio:16/9;min-height:0}.page{grid-template-columns:1fr}.s4,.s3,.s2,.s6{grid-column:auto}.p{transform:none!important}}
+</style>
+<div class="wrap">
+  <h2 class="title" id="t">EPISODE GUIDE</h2>
+  <div class="page" id="g"></div>
+</div>
+<script>
+  // null = show all; or list titles, e.g. ["Sinari","NKS Gift","TacSkills"]
+  var ONLY = null;
+  var IMG="https://cdn.jsdelivr.net/gh/Rhzslya/portfolio-app@main/public/project/";
+  // Mirrors src/utils/ProjectList/index.ts
+  var items=[
+    {title:"Sinari",description:"A full-stack store management and real-time service tracking app featuring RBAC, automated WhatsApp notifications, and dynamic PDF invoicing.",stack:["typescript","react","hono","bun","mariadb","prisma","redis","tailwindcss","framer-motion"],link:"https://sinari.my.id",image:"sinari"},
+    {title:"NKS Gift",description:"An e-commerce platform built with Next.js and MongoDB for selling gifts.",stack:["typescript","nextjs","react","tailwindcss","mongodb","jsonwebtoken","redis","next-auth","nodemailer","eslint","axios","firebase","framer-motion"],link:"https://nksgift.vercel.app",image:"nks-gift"},
+    {title:"TacSkills",description:"A modern twist on classic Tic Tac Toe featuring powerful skills like Delete, Convert, and Sweep. Built with smooth animations and responsive design.",stack:["typescript","react","vite","tailwindcss","framer-motion"],link:"https://tacskills.vercel.app",image:"tacskills"},
+    {title:"FlugelVibe",description:"Music recommender for your moods :3",stack:["typescript","react","tailwindcss","nextjs","next-auth"],link:"https://flugelvibe.vercel.app",image:"flugel-vibe"},
+    {title:"Flugelnime",description:"An anime catalog website with filtering and search features using React and Tailwind CSS.",stack:["react","react-router","tailwindcss","flowbite","vite","eslint","gh-pages"],link:"https://rhzslya.github.io/flugelnime/",image:"flugelnime"},
+    {title:"Portfolio App",description:"An interactive portfolio website with animations using React and Framer Motion.",stack:["react","react-router","framer-motion","gh-pages"],link:"https://rhzslya.github.io/rizqisabila/",image:"portfolio-app"},
+    {title:"Flugel Bot Whatsapp",description:"A simple WhatsApp bot for message automation using Node.js and MongoDB.",stack:["typescript","nodejs","nodemon","mongodb"],link:"https://github.com/Rhzslya/bot-wa",image:"flugel-bot"},
+    {title:"Restaurant Management",description:"A Java-based restaurant management app for handling orders and inventory.",stack:["java"],link:"https://github.com/Rhzslya/Manage_Restaurant",image:"restaurant-management"}
+  ];
+  // Panel widths (out of 6 columns) cycle to give an irregular manga page
+  var SPANS=["s4","s2","s3","s3","s2","s4","s3","s3"], TILT=[-.6,.8,.5,-.5,.7,-.4,-.7,.5], MAX_TAGS=5;
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  var list=items.filter(function(p){return !ONLY||ONLY.indexOf(p.title)>-1});
+  if(ONLY){document.getElementById("t").textContent="LATEST EPISODES";SPANS=["s2","s2","s2"];}
+  document.getElementById("g").innerHTML=list.map(function(p,i){
+    var tags=p.stack.slice(0,MAX_TAGS).map(function(s){return '<span class="tag">'+esc(s)+'</span>'}).join("");
+    if(p.stack.length>MAX_TAGS)tags+='<span class="tag">+'+(p.stack.length-MAX_TAGS)+'</span>';
+    var ep=("0"+(items.indexOf(p)+1)).slice(-2), go=p.link.indexOf("github.com")>-1?"READ ON GITHUB →":"WATCH NOW →";
+    return '<a class="p '+SPANS[i%SPANS.length]+'" style="transform:rotate('+TILT[i%TILT.length]+'deg)" href="'+p.link+'" target="_blank" rel="noopener">'+
+      '<div class="shot"><span class="ep">EP.'+ep+'</span><img src="'+IMG+p.image+'.png" alt="'+esc(p.title)+' screenshot" loading="lazy"></div>'+
+      '<div class="body"><h3>'+esc(p.title)+'</h3><p class="cap">'+esc(p.description)+'</p><div class="tags">'+tags+'</div><span class="go">'+go+'</span></div></a>';
+  }).join("");
+</script>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee — Rizqi Sabilla</title>
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="employee-page">
+    <div id="page-meteor-rain" class="page-meteor-rain" aria-hidden="true"></div>
+    <div class="page-grid" aria-hidden="true"></div>
+    <main class="page">
+      <header class="page-header"><div class="language-switcher"><button class="language-button is-active" type="button" data-language="en">EN</button><button class="language-button" type="button" data-language="id">ID</button></div><a class="back-link" href="index.html" data-i18n="back">← Back</a></header>
+      <h1 data-i18n="title">Employee</h1>
+      <nav class="employee-tabs" aria-label="Employee sections">
+        <button class="employee-tab is-active" type="button" data-employee-tab="role" data-i18n="tabRole">Role &amp; Responsibility</button>
+        <button class="employee-tab" type="button" data-employee-tab="projects" data-i18n="tabProjects">Cross-Unit Projects</button>
+        <button class="employee-tab" type="button" data-employee-tab="others" data-i18n="tabOthers">Others</button>
+        <button class="employee-tab" type="button" data-employee-tab="development" data-i18n="tabDevelopment">Professional Development</button>
+        <button class="employee-tab" type="button" data-employee-tab="appreciation" data-i18n="tabAppreciation">Appreciation</button>
+      </nav>
+      <div class="profile-stage employee-stage">
+        <button id="employee-prev" class="profile-arrow" type="button" aria-label="Previous employee tab"><span aria-hidden="true">‹</span></button>
+        <div>
+      <section class="employee-panel is-active" data-employee-panel="role"><h2 data-i18n="roleTitle">Role &amp; Responsibility</h2><div class="employee-evidence"><div class="employee-card"><span class="card-number">01</span><h2 data-i18n="roleItemTitle">Product &amp; Web Development</h2><p data-i18n="roleItemText">Build responsive interfaces, maintain frontend quality, and document completed work.</p></div><div class="employee-card"><span class="card-number">02</span><h2 data-i18n="roleEvidenceTitle">Supporting Evidence</h2><p data-i18n="roleEvidenceText">Job description, work reports, screenshots, and links to completed deliverables.</p></div></div></section>
+      <section class="employee-panel" data-employee-panel="projects"><h2 data-i18n="projectsTitle">Cross-Unit Projects</h2><div class="employee-evidence"><div class="employee-card"><span class="card-number">01</span><h2 data-i18n="projectOneTitle">Portfolio Platform</h2><p data-i18n="projectOneText">Contributed to structure, interface implementation, and documentation for a modular portfolio platform.</p><div class="evidence-links"><a href="#">Project Brief</a><a href="#">Documentation</a></div></div><div class="employee-card"><span class="card-number">02</span><h2 data-i18n="projectTwoTitle">Team Collaboration</h2><p data-i18n="projectTwoText">Coordinated feedback, revisions, and delivery with design and product stakeholders.</p><div class="evidence-links"><a href="#">Meeting Notes</a><a href="#">Outcome</a></div></div></div></section>
+      <section class="employee-panel" data-employee-panel="others"><h2 data-i18n="othersTitle">Others</h2><div class="employee-evidence"><div class="employee-card"><span class="card-number">01</span><h2 data-i18n="othersItemTitle">Activity Coordinator</h2><p data-i18n="othersItemText">Planned activity flow, coordinated participants, and prepared the final documentation.</p><div class="evidence-links"><a href="#">Activity File</a><a href="#">Report</a></div></div></div></section>
+      <section class="employee-panel" data-employee-panel="development"><h2 data-i18n="professionalTitle">Professional Development</h2><div class="employee-evidence"><div class="employee-card"><span class="card-number">01</span><h2 data-i18n="trainingTitle">Frontend Accessibility Module</h2><p data-i18n="trainingText">Applied semantic HTML, keyboard navigation, contrast checks, and reduced-motion support.</p><div class="evidence-links"><a href="#">Certificate</a><a href="#">Application</a></div></div></div></section>
+      <section class="employee-panel" data-employee-panel="appreciation"><h2 data-i18n="appreciationTitle">Appreciation</h2><div class="employee-evidence"><div class="employee-card"><span class="card-number">01</span><h2 data-i18n="appreciationItemTitle">Contribution Recognition</h2><p data-i18n="appreciationItemText">Recognition record and supporting document will be displayed here.</p><div class="evidence-links"><a href="#">Recognition</a><a href="#">Supporting File</a></div></div></div></section>
+        </div>
+        <button id="employee-next" class="profile-arrow" type="button" aria-label="Next employee tab"><span aria-hidden="true">›</span></button>
+      </div>
+    </main>
+    <script>
+      const copy = {
+        en: { back: "← Back", title: "Employee", tabRole: "Role & Responsibility", tabProjects: "Cross-Unit Projects", tabOthers: "Others", tabDevelopment: "Professional Development", tabAppreciation: "Appreciation", roleTitle: "Role & Responsibility", roleItemTitle: "Product & Web Development", roleItemText: "Build responsive interfaces, maintain frontend quality, and document completed work.", roleEvidenceTitle: "Supporting Evidence", roleEvidenceText: "Job description, work reports, screenshots, and links to completed deliverables.", projectsTitle: "Cross-Unit Projects", projectOneTitle: "Portfolio Platform", projectOneText: "Contributed to structure, interface implementation, and documentation for a modular portfolio platform.", projectTwoTitle: "Team Collaboration", projectTwoText: "Coordinated feedback, revisions, and delivery with design and product stakeholders.", othersTitle: "Others", othersItemTitle: "Activity Coordinator", othersItemText: "Planned activity flow, coordinated participants, and prepared the final documentation.", professionalTitle: "Professional Development", trainingTitle: "Frontend Accessibility Module", trainingText: "Applied semantic HTML, keyboard navigation, contrast checks, and reduced-motion support.", appreciationTitle: "Appreciation", appreciationItemTitle: "Contribution Recognition", appreciationItemText: "Recognition record and supporting document will be displayed here." },
+        id: { back: "← Kembali", title: "Employee", tabRole: "Peran & Tanggung Jawab", tabProjects: "Proyek Lintas Unit", tabOthers: "Others", tabDevelopment: "Pengembangan Profesional", tabAppreciation: "Apresiasi", roleTitle: "Peran & Tanggung Jawab", roleItemTitle: "Product & Web Development", roleItemText: "Membangun antarmuka responsif, menjaga kualitas frontend, dan mendokumentasikan pekerjaan.", roleEvidenceTitle: "Bukti Pendukung", roleEvidenceText: "Deskripsi pekerjaan, laporan kerja, screenshot, dan tautan hasil kerja.", projectsTitle: "Proyek Lintas Unit", projectOneTitle: "Platform Portfolio", projectOneText: "Berkontribusi pada struktur, implementasi antarmuka, dan dokumentasi platform portfolio modular.", projectTwoTitle: "Kolaborasi Tim", projectTwoText: "Mengkoordinasikan feedback, revisi, dan delivery bersama stakeholder desain dan produk.", othersTitle: "Others", othersItemTitle: "Koordinator Kegiatan", othersItemText: "Merancang alur kegiatan, mengkoordinasikan peserta, dan menyiapkan dokumentasi akhir.", professionalTitle: "Pengembangan Profesional", trainingTitle: "Modul Aksesibilitas Frontend", trainingText: "Menerapkan semantic HTML, navigasi keyboard, pemeriksaan kontras, dan reduced motion.", appreciationTitle: "Apresiasi", appreciationItemTitle: "Pengakuan Kontribusi", appreciationItemText: "Catatan penghargaan dan dokumen pendukung akan ditampilkan di sini." }
+      };
+      const languageButtons = document.querySelectorAll(".language-button"); const tabs = document.querySelectorAll(".employee-tab"); const panels = document.querySelectorAll(".employee-panel"); const previousButton = document.getElementById("employee-prev"); const nextButton = document.getElementById("employee-next");
+      const meteorRain = document.getElementById("page-meteor-rain");
+      const meteorClockStart = 1700000000000; const meteorElapsed = (Date.now() - meteorClockStart) / 1000; const meteorRandom = (index, salt) => { const value = Math.sin(index * 91.17 + salt * 17.31) * 43758.5453; return value - Math.floor(value); };
+      for (let index = 0; index < 18; index += 1) { const meteor = document.createElement("span"); meteor.className = "page-meteor"; const duration = 2.5 + meteorRandom(index, 2) * 3; meteor.style.setProperty("--meteor-left", `${meteorRandom(index, 1) * 115 - 10}%`); meteor.style.setProperty("--meteor-length", `${45 + meteorRandom(index, 3) * 80}px`); meteor.style.setProperty("--meteor-duration", `${duration}s`); meteor.style.setProperty("--meteor-delay", `${-(meteorElapsed % duration)}s`); meteorRain.appendChild(meteor); }
+      function setLanguage(language) { document.documentElement.lang = language; document.querySelectorAll("[data-i18n]").forEach((element) => { element.textContent = copy[language][element.dataset.i18n]; }); languageButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.language === language)); }
+      languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language)));
+      function activateTab(index) { const selectedIndex = (index + tabs.length) % tabs.length; const selectedTab = tabs[selectedIndex]; tabs.forEach((item) => item.classList.toggle("is-active", item === selectedTab)); panels.forEach((panel) => panel.classList.toggle("is-active", panel.dataset.employeePanel === selectedTab.dataset.employeeTab)); selectedTab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" }); }
+      tabs.forEach((tab, index) => tab.addEventListener("click", () => activateTab(index)));
+      previousButton.addEventListener("click", () => activateTab([...tabs].findIndex((tab) => tab.classList.contains("is-active")) - 1));
+      nextButton.addEventListener("click", () => activateTab([...tabs].findIndex((tab) => tab.classList.contains("is-active")) + 1));
+    </script>
+  </body>
+</html>
