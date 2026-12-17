@@ -114,7 +114,7 @@ body {
 .page {
   width: min(100% - 48px, 900px);
   margin: 0 auto;
-  padding: 100px 0 250px;
+  padding: 70px 0 80px;
 }
 
 .back-link {
@@ -521,16 +521,60 @@ h1 {
   margin-top: 24px;
 }
 
+.role-carousel { margin-top: 24px; }
+.role-slide { display: none; }
+.role-slide.is-active {
+  display: block;
+  animation: achievement-enter 380ms ease both;
+}
+
+.role-project-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.role-project-header .role-pagination { margin-top: 0; }
+.role-subcontent { margin-top: 22px; }
+
+.role-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 12px;
+  color: var(--amber-light);
+  font: 700 12px/1 var(--font-mono);
+}
+
+.role-pagination button {
+  border: 0;
+  padding: 0 4px;
+  color: var(--muted);
+  background: transparent;
+  font: 700 28px/1 var(--font-body);
+  cursor: pointer;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.role-pagination button:hover,
+.role-pagination button:focus-visible {
+  color: var(--amber-light);
+  outline: 0;
+  transform: scale(1.18);
+}
+
 .role-responsibility {
-  min-height: 150px;
-  padding: 18px;
+  min-height: 0;
+  padding: 14px 16px;
   border: 1px solid rgba(255, 255, 255, 0.13);
   background: rgba(255, 255, 255, 0.025);
 }
 
 .role-number {
   display: block;
-  margin-bottom: 28px;
+  margin-bottom: 12px;
   color: var(--amber-light);
   font-size: 12px;
   font-weight: 800;
@@ -1354,6 +1398,13 @@ h1 {
   transform: translateY(-3px);
 }
 
+.achievement-media-button img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
 .achievement-pagination {
   display: flex;
   align-items: center;
@@ -1466,6 +1517,13 @@ h1 {
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+.achievement-modal-media img {
+  display: block;
+  width: 100%;
+  max-height: min(62vh, 520px);
+  object-fit: contain;
 }
 
 .achievement-modal-panel h2 {
@@ -1589,6 +1647,54 @@ h1 {
   outline: 0;
   transform: translateY(-2px);
 }
+
+.employee-evidence-media img {
+  display: block;
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+}
+
+.employee-evidence-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+}
+
+.employee-evidence-gallery img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  object-fit: cover;
+}
+
+.employee-evidence-pagination {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin: -12px 0 18px;
+  color: var(--amber-light);
+  font: 700 12px/1 var(--font-mono);
+}
+
+.employee-evidence-pagination.is-visible { display: flex; }
+.employee-evidence-pagination button {
+  border: 0;
+  padding: 0 4px;
+  color: var(--muted);
+  background: transparent;
+  font: 700 28px/1 var(--font-body);
+  cursor: pointer;
+}
+.employee-evidence-pagination button:hover,
+.employee-evidence-pagination button:focus-visible { color: var(--amber-light); outline: 0; }
+
+#employee-modal-links a[data-i18n="centralDbScreenshot"] { display: none; }
+.employee-work-slide:first-child .evidence-links a[data-i18n="centralDbScreenshot"] { display: none; }
 
 .employee-work-pagination {
   display: flex;
