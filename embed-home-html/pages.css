@@ -114,7 +114,7 @@ body {
 .page {
   width: min(100% - 48px, 900px);
   margin: 0 auto;
-  padding: 70px 0 80px;
+  padding: 100px 0 250px;
 }
 
 .back-link {
@@ -1289,6 +1289,9 @@ h1 {
   animation: achievement-enter 380ms ease both;
 }
 
+.achievement-slide { cursor: pointer; }
+.achievement-slide:hover { border-bottom-color: rgba(245, 158, 11, 0.55); }
+
 @keyframes achievement-enter {
   from {
     opacity: 0;
@@ -1639,6 +1642,8 @@ h1 {
 
 .employee-card { border-top: 2px solid var(--amber-light); }
 .employee-card.employee-work-slide { border-top: 2px solid var(--amber-light); }
+.employee-card.has-evidence { cursor: pointer; transition: border-color 180ms ease, background 180ms ease, transform 180ms ease; }
+.employee-card.has-evidence:hover { border-color: rgba(245, 158, 11, 0.65); background: rgba(245, 158, 11, 0.06); transform: translateY(-2px); }
 
 .employee-panel[data-employee-panel="projects"] .employee-card {
   border-top: 2px solid var(--amber-light);

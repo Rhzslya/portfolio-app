@@ -764,7 +764,7 @@
       }
 
       achievementSlides.forEach((slide) => {
-        slide.querySelector("[data-open-achievement]").addEventListener("click", () => {
+        slide.addEventListener("click", () => {
           achievementModalMedia.textContent = slide.querySelector("[data-i18n='achievementMediaLabel']").textContent;
           achievementModalLabel.textContent = slide.querySelector(".achievement-meta span:first-child").textContent;
           achievementModalStatus.textContent = slide.querySelector(".achievement-meta span:last-child").textContent;
