@@ -163,40 +163,14 @@
         <article class="role-project">
           <div class="role-project-header">
             <div class="detail-meta"><span data-i18n="contributionLabel">Contribution</span><span data-i18n="projectStatus">Ongoing</span></div>
-            <div class="role-pagination" aria-label="Main responsibilities navigation">
-              <button id="role-prev" type="button" aria-label="Previous responsibility">‹</button>
-              <span id="role-counter">01 / 04</span>
-              <button id="role-next" type="button" aria-label="Next responsibility">›</button>
-            </div>
           </div>
-          <h3 data-i18n="roleProjectTitle">Application Lifecycle Management</h3>
-          <p data-i18n="roleProjectText">Responsible for taking applications from development to release, then maintaining and improving them through scheduled updates, feature delivery, and issue resolution.</p>
-          <div class="role-subcontent">
-          <article class="role-responsibility role-slide is-active">
-            <span class="role-number">01</span>
-            <p data-i18n="rolePoint1">
-              Design and develop fullstack applications based on operational needs.
-            </p>
-          </article>
-          <article class="role-responsibility role-slide">
-            <span class="role-number">02</span>
-            <p data-i18n="rolePoint2">
-              Maintain application reliability through monitoring and structured updates.
-            </p>
-          </article>
-          <article class="role-responsibility role-slide">
-            <span class="role-number">03</span>
-            <p data-i18n="rolePoint3">
-              Manage deployment and release processes across environments.
-            </p>
-          </article>
-          <article class="role-responsibility role-slide">
-            <span class="role-number">04</span>
-            <p data-i18n="rolePoint4">
-              Deliver new features, resolve issues, and improve existing functionality.
-            </p>
-          </article>
-        </div>
+          <h3 data-i18n="roleProjectTitle">Application Lifecycle Ownership</h3>
+          <p data-i18n="roleProjectText">Own the application lifecycle at a high level: understand the need, deliver a working product, and keep it reliable after release.</p>
+          <div class="role-scope-grid">
+            <article class="role-scope-card"><span class="role-number">01</span><h4 data-i18n="roleScopeBuild">Build</h4><p data-i18n="rolePoint1">Turn operational needs into useful fullstack applications.</p></article>
+            <article class="role-scope-card"><span class="role-number">02</span><h4 data-i18n="roleScopeShip">Ship</h4><p data-i18n="rolePoint2">Move applications through deployment and release with care.</p></article>
+            <article class="role-scope-card"><span class="role-number">03</span><h4 data-i18n="roleScopeImprove">Improve</h4><p data-i18n="rolePoint3">Maintain reliability and improve the product through feedback and iteration.</p></article>
+          </div>
         </article>
       </section>
 
@@ -204,6 +178,7 @@
         <h2 data-i18n="interestsTitle">Interests</h2>
         <div class="interest-grid">
           <article class="interest-card">
+            <span class="interest-icon" aria-hidden="true">✦</span>
             <span class="interest-number">01</span>
             <h3 data-i18n="interestOneLabel">Anime</h3>
             <p data-i18n="interestOneText">
@@ -211,6 +186,7 @@
             </p>
           </article>
           <article class="interest-card">
+            <span class="interest-icon" aria-hidden="true">🎮</span>
             <span class="interest-number">02</span>
             <h3 data-i18n="interestTwoLabel">Games</h3>
             <p data-i18n="interestTwoText">
@@ -218,6 +194,7 @@
             </p>
           </article>
           <article class="interest-card">
+            <span class="interest-icon interest-icon-code" aria-hidden="true">&lt;/&gt;</span>
             <span class="interest-number">03</span>
             <h3 data-i18n="interestThreeLabel">Coding</h3>
             <p data-i18n="interestThreeText">
@@ -370,10 +347,10 @@
       <div class="achievement-modal" id="achievement-modal" aria-hidden="true">
         <div class="achievement-modal-panel" role="dialog" aria-modal="true" aria-labelledby="achievement-modal-title">
           <button class="achievement-modal-close" id="achievement-modal-close" type="button" aria-label="Close project preview">×</button>
-          <div class="achievement-modal-media" id="achievement-modal-media"><span data-i18n="achievementMediaLabel">Project Media</span></div>
-          <div class="achievement-meta"><span id="achievement-modal-label"></span><span id="achievement-modal-status"></span></div>
           <h2 id="achievement-modal-title"></h2>
+          <div class="achievement-meta"><span id="achievement-modal-label"></span><span id="achievement-modal-status"></span></div>
           <p id="achievement-modal-description"></p>
+          <div class="achievement-modal-media" id="achievement-modal-media"><span data-i18n="achievementMediaLabel">Project Media</span></div>
           <div class="evidence-links" id="achievement-modal-links"><a href="#" data-i18n="evidenceProject">Project Link</a><a href="#" data-i18n="evidenceReport">Short Report</a><a href="#" data-i18n="evidenceScreenshots">Screenshots</a></div>
         </div>
       </div>
@@ -436,17 +413,20 @@
           positionValue: "Junior Fullstack Web Developer",
           unitLabel: "Work Unit",
           unitValue: "MAD Labs",
-          rolePoint1: "Design and develop fullstack applications based on operational needs.",
-          rolePoint2: "Maintain application reliability through monitoring and structured updates.",
-          rolePoint3: "Manage deployment and release processes across environments.",
+          rolePoint1: "Turn operational needs into useful fullstack applications.",
+          rolePoint2: "Move applications through deployment and release with care.",
+          rolePoint3: "Maintain reliability and improve the product through feedback and iteration.",
           rolePoint4: "Deliver new features, resolve issues, and improve existing functionality.",
           periodLabel: "Period",
           periodValue: "June 23, 2026 to Present",
           contributionLabel: "Contribution",
           projectStatus: "Ongoing",
-          roleProjectTitle: "Application Lifecycle Management",
+          roleScopeBuild: "Build",
+          roleScopeShip: "Ship",
+          roleScopeImprove: "Improve",
+          roleProjectTitle: "Application Lifecycle Ownership",
           roleProjectText:
-            "Responsible for taking applications from development to release, then maintaining and improving them through scheduled updates, feature delivery, and issue resolution.",
+            "Own the application lifecycle at a high level: understand the need, deliver a working product, and keep it reliable after release.",
           interestsTitle: "Interests",
           interestPoint1: "Creative web interfaces and interaction design.",
           interestPoint2: "Open-source tools and developer communities.",
@@ -548,30 +528,33 @@
           locationValue: "Pondok Aren, Tangerang Selatan",
           summaryTitle: "Ringkasan Profesional",
           summaryText:
-            "Saya membangun aplikasi web yang berperforma tinggi, scalable, dan aman dengan kode yang rapi, solusi yang praktis, serta fokus pada pengalaman pengguna yang andal.",
-          summaryTagOne: "High Performance",
-          summaryTagTwo: "Scalable",
-          summaryTagThree: "Secure",
+            "Saya membangun aplikasi web berperforma tinggi, mudah dikembangkan, dan aman dengan kode yang rapi, solusi praktis, serta fokus pada pengalaman pengguna yang andal.",
+          summaryTagOne: "Performa Tinggi",
+          summaryTagTwo: "Mudah Dikembangkan",
+          summaryTagThree: "Aman",
           photoTitle: "Foto Profil",
           roleTitle: "Peran Saat Ini",
           positionLabel: "Jabatan",
           positionValue: "Junior Fullstack Web Developer",
           unitLabel: "Unit Kerja",
           unitValue: "MAD Labs",
-          rolePoint1: "Merancang dan mengembangkan aplikasi fullstack sesuai kebutuhan operasional.",
-          rolePoint2: "Menjaga keandalan aplikasi melalui monitoring dan update terstruktur.",
-          rolePoint3: "Mengelola proses deployment dan release di berbagai environment.",
+          rolePoint1: "Mengubah kebutuhan operasional menjadi aplikasi fullstack yang bermanfaat.",
+          rolePoint2: "Membawa aplikasi melalui proses deployment dan release dengan terarah.",
+          rolePoint3: "Menjaga keandalan dan meningkatkan produk melalui feedback serta iterasi.",
           rolePoint4: "Mengembangkan fitur baru, menyelesaikan issue, dan meningkatkan fungsi aplikasi.",
           periodLabel: "Periode",
           periodValue: "23 Juni 2026 sampai sekarang",
           contributionLabel: "Kontribusi",
           projectStatus: "Berjalan",
-          roleProjectTitle: "Manajemen Lifecycle Aplikasi",
+          roleScopeBuild: "Bangun",
+          roleScopeShip: "Rilis",
+          roleScopeImprove: "Tingkatkan",
+          roleProjectTitle: "Kepemilikan Lifecycle Aplikasi",
           roleProjectText:
-            "Bertanggung jawab membawa aplikasi dari tahap development hingga release, lalu memelihara dan meningkatkannya melalui update terjadwal, pengembangan fitur, dan penyelesaian issue.",
+            "Memegang lifecycle aplikasi secara menyeluruh: memahami kebutuhan, menghasilkan produk yang berjalan, dan menjaganya tetap andal setelah rilis.",
           interestsTitle: "Hobi dan Minat",
           interestPoint1: "Antarmuka web kreatif dan desain interaksi.",
-          interestPoint2: "Tools open-source dan komunitas developer.",
+          interestPoint2: "Perangkat lunak open-source dan komunitas pengembang.",
           interestPoint3: "Mempelajari teknologi baru melalui proyek praktik.",
           interestOneLabel: "Anime",
           interestOneText: "Cerita, karakter, dan dunia visual yang menginspirasi kreativitas.",
@@ -587,14 +570,14 @@
           capabilityOneTitle: "Pengembangan Aplikasi",
           capabilityOneText: "Membangun aplikasi fullstack dari struktur awal hingga siap digunakan.",
           capabilityTwoTitle: "Kualitas dan Keandalan",
-          capabilityTwoText: "Memperhatikan edge case, maintainability, performa, dan perilaku aplikasi yang stabil.",
+          capabilityTwoText: "Memperhatikan kondisi khusus, kemudahan pemeliharaan, performa, dan perilaku aplikasi yang stabil.",
           capabilityThreeTitle: "Peningkatan Berkelanjutan",
           capabilityThreeText: "Menyempurnakan aplikasi melalui update fitur, perbaikan, dan peningkatan teknis.",
-          frontendLabel: "Frontend Development",
+          frontendLabel: "Pengembangan Frontend",
           uiLabel: "Implementasi UI",
           communicationLabel: "Komunikasi",
           achievementsTitle: "Prestasi",
-          achievementMediaLabel: "Media Project",
+          achievementMediaLabel: "Media Proyek",
           centralDatabaseLabel: "Prestasi 01",
           centralDatabaseStatus: "Selesai",
           centralDatabaseTitle: "Central Database",
@@ -619,11 +602,11 @@
           achievementTitle: "Prototype Portfolio Responsif",
           achievementOneValue:
             "Menyelesaikan prototype website portfolio responsif dengan home page interaktif, bagian profile, dan dokumentasi terstruktur.",
-          evidenceProject: "Link Project",
+          evidenceProject: "Tautan Proyek",
           evidenceReport: "Laporan Singkat",
-          evidenceRepository: "Repository",
-          evidenceLive: "Aplikasi Live",
-          evidenceScreenshots: "Screenshot",
+          evidenceRepository: "Repositori",
+          evidenceLive: "Aplikasi Langsung",
+          evidenceScreenshots: "Tangkapan Layar",
           plannedLabel: "Konten Demo",
           futureLabel: "Data Mendatang",
           semesterTwoTitle: "Proyek Lintas Unit",
@@ -634,13 +617,13 @@
           developmentTitle: "Pengembangan Diri",
           developmentPoint1:
             "Mengikuti serial anime dan mengamati bagaimana cerita, karakter, serta detail visual dibangun.",
-          developmentPoint1Title: "Anime dan Storytelling Visual",
+          developmentPoint1Title: "Anime dan Penceritaan Visual",
           developmentPoint2:
             "Menyelesaikan game dan berusaha mendapatkan hasil yang lebih baik melalui latihan, strategi, dan pemecahan masalah yang konsisten.",
           developmentPoint2Title: "Game dan Kegigihan",
           developmentPoint3:
-            "Mengeksplorasi Rust dan Svelte sambil membangun proyek game development kecil serta mencoba berbagai cara untuk mengubah ide menjadi pengalaman yang dapat dimainkan.",
-          developmentPoint3Title: "Coding dan Game Development",
+            "Mengeksplorasi Rust dan Svelte sambil membangun proyek pengembangan game kecil serta mencoba berbagai cara untuk mengubah ide menjadi pengalaman yang dapat dimainkan.",
+          developmentPoint3Title: "Pemrograman dan Pengembangan Game",
           developmentDate: "Berjalan",
           developmentStatus: "Latihan Pribadi",
           developmentTitleOne: "Pengembangan Diri Melalui Minat",
@@ -670,10 +653,6 @@
       const achievementModalTitle = document.getElementById("achievement-modal-title");
       const achievementModalDescription = document.getElementById("achievement-modal-description");
       const achievementModalLinks = document.getElementById("achievement-modal-links");
-      const roleSlides = document.querySelectorAll(".role-slide");
-      const rolePrevious = document.getElementById("role-prev");
-      const roleNext = document.getElementById("role-next");
-      const roleCounter = document.getElementById("role-counter");
       const developmentSlides = document.querySelectorAll(".development-slide");
       const developmentPrevious = document.getElementById("development-prev");
       const developmentNext = document.getElementById("development-next");
@@ -808,17 +787,8 @@
       developmentPrevious.addEventListener("click", () => showDevelopment(developmentIndex - 1));
       developmentNext.addEventListener("click", () => showDevelopment(developmentIndex + 1));
 
-      let roleIndex = 0;
-      function showRoleResponsibility(index) {
-        roleIndex = (index + roleSlides.length) % roleSlides.length;
-        roleSlides.forEach((slide, slideIndex) =>
-          slide.classList.toggle("is-active", slideIndex === roleIndex),
-        );
-        roleCounter.textContent = `${String(roleIndex + 1).padStart(2, "0")} / ${String(roleSlides.length).padStart(2, "0")}`;
-      }
-
-      rolePrevious.addEventListener("click", () => showRoleResponsibility(roleIndex - 1));
-      roleNext.addEventListener("click", () => showRoleResponsibility(roleIndex + 1));
     </script>
+    <script src="footer.js"></script>
+    <script src="evidence-gallery.js"></script>
   </body>
 </html>
