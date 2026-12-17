@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rizqi Sabilla</title>
+    <link rel="stylesheet" href="pages.css" />
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 
@@ -364,6 +365,15 @@
       </section>
     </main>
 
+    <footer class="site-footer">
+        <div class="site-footer-grid">
+        <a class="footer-brand" href="index.html" aria-label="Rizqi Sabilla home"><img src="assets/Artboard%201%404x.png" alt="Rizqi Sabilla logo" /></a>
+        <div class="footer-column"><span class="footer-label">Tech Stack</span><div class="footer-stack"><span>TypeScript</span><span>Bun</span><span>Hono</span><span>Postgres</span><span>React</span><span>Prisma</span><span>Zod</span><span>Svelte</span><span>Tailwind</span><span>Rust</span><span>Java</span></div></div>
+        <div class="footer-column footer-links-column"><span class="footer-label">Connect</span><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
+      </div>
+        <div class="footer-bottom"><span>© 2026 Rizqi Sabilla.</span><span>Built with <i aria-hidden="true">♥</i></span></div>
+    </footer>
+
     <nav class="side-navigation" aria-label="Portfolio navigation">
       <a href="profile.html">Profile</a>
       <a href="employee.html">Employee</a>
@@ -423,6 +433,7 @@
       const meteorRain = document.querySelector(".meteor-rain");
       const meteorClockStart = 1700000000000;
       const meteorElapsed = (Date.now() - meteorClockStart) / 1000;
+      document.documentElement.style.setProperty("--footer-line-delay", `-${meteorElapsed % 3.6}s`);
       const meteorRandom = (index, salt) => {
         const value = Math.sin(index * 91.17 + salt * 17.31) * 43758.5453;
         return value - Math.floor(value);
