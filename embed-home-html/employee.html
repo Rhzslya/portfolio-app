@@ -7,63 +7,904 @@
     <link rel="stylesheet" href="pages.css" />
   </head>
   <body class="employee-page">
-    <div id="page-meteor-rain" class="page-meteor-rain" aria-hidden="true"></div>
+    <div
+      id="page-meteor-rain"
+      class="page-meteor-rain"
+      aria-hidden="true"
+    ></div>
     <div class="page-grid" aria-hidden="true"></div>
     <main class="page">
-      <header class="page-header"><div class="language-switcher"><button class="language-button is-active" type="button" data-language="en">EN</button><button class="language-button" type="button" data-language="id">ID</button></div><a class="back-link" href="index.html" data-i18n="back">← Back</a></header>
+      <header class="page-header">
+        <div class="language-switcher">
+          <button
+            class="language-button is-active"
+            type="button"
+            data-language="en"
+          >
+            EN</button
+          ><button class="language-button" type="button" data-language="id">
+            ID
+          </button>
+        </div>
+        <a class="back-link" href="index.html" data-i18n="back">← Back</a>
+      </header>
+      <button
+        class="mobile-nav-toggle"
+        id="employee-nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="employee-page-navigation"
+        aria-label="Open navigation"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <div class="mobile-nav-backdrop" id="employee-nav-backdrop"></div>
+      <nav
+        class="mobile-page-navigation"
+        id="employee-page-navigation"
+        aria-label="Employee sections"
+      >
+        <button type="button" data-employee-target="role" data-i18n="tabRole">
+          Work Scope</button
+        ><button
+          type="button"
+          data-employee-target="projects"
+          data-i18n="tabProjects"
+        >
+          Cross-Unit Projects</button
+        ><button
+          type="button"
+          data-employee-target="others"
+          data-i18n="tabOthers"
+        >
+          Others</button
+        ><button
+          type="button"
+          data-employee-target="development"
+          data-i18n="tabDevelopment"
+        >
+          Professional Development</button
+        ><button
+          type="button"
+          data-employee-target="appreciation"
+          data-i18n="tabAppreciation"
+        >
+          Appreciation</button
+        ><a class="mobile-page-back" href="index.html" data-i18n="back"
+          >← Back</a
+        >
+      </nav>
       <h1 data-i18n="title">Employee</h1>
       <nav class="employee-tabs" aria-label="Employee sections">
-        <button class="employee-tab is-active" type="button" data-employee-tab="role" data-i18n="tabRole">Work Scope</button>
-        <button class="employee-tab" type="button" data-employee-tab="projects" data-i18n="tabProjects">Cross-Unit Projects</button>
-        <button class="employee-tab" type="button" data-employee-tab="others" data-i18n="tabOthers">Others</button>
-        <button class="employee-tab" type="button" data-employee-tab="development" data-i18n="tabDevelopment">Professional Development</button>
-        <button class="employee-tab" type="button" data-employee-tab="appreciation" data-i18n="tabAppreciation">Appreciation</button>
+        <button
+          class="employee-tab is-active"
+          type="button"
+          data-employee-tab="role"
+          data-i18n="tabRole"
+        >
+          Work Scope
+        </button>
+        <button
+          class="employee-tab"
+          type="button"
+          data-employee-tab="projects"
+          data-i18n="tabProjects"
+        >
+          Cross-Unit Projects
+        </button>
+        <button
+          class="employee-tab"
+          type="button"
+          data-employee-tab="others"
+          data-i18n="tabOthers"
+        >
+          Others
+        </button>
+        <button
+          class="employee-tab"
+          type="button"
+          data-employee-tab="development"
+          data-i18n="tabDevelopment"
+        >
+          Professional Development
+        </button>
+        <button
+          class="employee-tab"
+          type="button"
+          data-employee-tab="appreciation"
+          data-i18n="tabAppreciation"
+        >
+          Appreciation
+        </button>
       </nav>
       <div class="profile-stage employee-stage">
-        <button id="employee-prev" class="profile-arrow" type="button" aria-label="Previous employee tab"><span aria-hidden="true">‹</span></button>
+        <button
+          id="employee-prev"
+          class="profile-arrow"
+          type="button"
+          aria-label="Previous employee tab"
+        >
+          <span aria-hidden="true">‹</span>
+        </button>
         <div>
-      <section class="employee-panel is-active" data-employee-panel="role"><h2 data-i18n="roleTitle">Role &amp; Responsibilities</h2><div class="employee-responsibility-list">
-        <article class="employee-work-slide employee-card responsibility-card is-active"><span class="card-number">01</span><h2 data-i18n="roleItemTitle">Fullstack Application Development</h2><div class="responsibility-details"><div><span class="detail-label" data-i18n="mainTaskLabel">Main task</span><p data-i18n="fullstackTask">Develop internal applications end-to-end as a Fullstack Developer.</p></div><div><span class="detail-label" data-i18n="executionLabel">Execution</span><p data-i18n="fullstackExecution">Translate requirements into data structures, APIs, interfaces, tests, and documentation.</p></div><div><span class="detail-label" data-i18n="achievementLabel">Achievements</span><p data-i18n="fullstackAchievement">MWS Data Center, MWS Hub, SSO for existing apps, and centralized role management.</p></div></div><div class="evidence-links"><a href="#" data-i18n="roleEvidenceLink">Work Samples</a></div></article>
-        <article class="employee-work-slide employee-card responsibility-card"><span class="card-number">02</span><h2 data-i18n="deploymentTitle">Deployment, DevOps &amp; Production Delivery</h2><div class="responsibility-details"><div><span class="detail-label" data-i18n="mainTaskLabel">Main task</span><p data-i18n="deploymentTask">Prepare, configure, and deploy internal applications to production.</p></div><div><span class="detail-label" data-i18n="executionLabel">Execution</span><p data-i18n="deploymentExecution">Configure servers through Komodo, manage CI/CD pipelines, verify environments, and monitor releases.</p></div><div><span class="detail-label" data-i18n="achievementLabel">Achievements</span><p data-i18n="deploymentAchievement">Delivered applications from initial setup through stable production availability.</p></div></div><div class="evidence-links"><a href="#" data-i18n="deploymentEvidence">Release Evidence</a></div></article>
-        <article class="employee-work-slide employee-card responsibility-card"><span class="card-number">03</span><h2 data-i18n="maintenanceTitle">Application Maintenance &amp; Improvement</h2><div class="responsibility-details"><div><span class="detail-label" data-i18n="mainTaskLabel">Main task</span><p data-i18n="maintenanceTask">Maintain existing applications, fix bugs, and deliver feature updates.</p></div><div><span class="detail-label" data-i18n="executionLabel">Execution</span><p data-i18n="maintenanceExecution">Monitor errors, investigate issues, implement fixes, test regressions, and document releases.</p></div><div><span class="detail-label" data-i18n="achievementLabel">Achievements</span><p data-i18n="maintenanceAchievement">Improved the reliability and usability of Daily Check-in, MTSS, SADE, WOKO, and other internal applications.</p></div></div><div class="evidence-links"><a href="#" data-i18n="maintenanceEvidence">Maintenance Records</a></div></article>
-      </div><div class="responsibility-pagination" aria-label="Responsibility navigation"><button id="responsibility-prev" type="button" aria-label="Previous responsibility">‹</button><span id="responsibility-counter">01 / 03</span><button id="responsibility-next" type="button" aria-label="Next responsibility">›</button></div></section>
-      <section class="employee-panel" data-employee-panel="projects"><h2 data-i18n="projectsTitle">Cross-Unit Projects</h2><div class="employee-evidence"><div class="employee-card"><span class="card-number">01</span><h2 data-i18n="centralDatabaseTeamCareTitle">Central Database for Team CARE</h2><p data-i18n="centralDatabaseTeamCareText">Built an internal employee data application used by Team CARE to manage and access employee information in one structured platform.</p><div class="evidence-links"><a href="https://github.com/MWS-MAD-Labs/mws-central-database-user/edit/main/README.md" target="_blank" rel="noreferrer" data-i18n="documentLabel">Document</a></div></div><div class="employee-card"><span class="card-number">02</span><h2 data-i18n="projectTwoTitle">Team Collaboration</h2><p data-i18n="projectTwoText">Coordinated feedback, revisions, and delivery with design and product stakeholders.</p><div class="evidence-links"><a href="#" data-i18n="meetingNotesLabel">Meeting Notes</a><a href="#" data-i18n="outcomeLabel">Outcome</a></div></div></div></section>
-      <section class="employee-panel" data-employee-panel="others"><h2 data-i18n="othersTitle">Others</h2><div class="employee-evidence"><div class="employee-card"><span class="card-number">01</span><h2 data-i18n="picLogisticsTitle">PIC Logistics for Family Day</h2><p data-i18n="picLogisticsText">Served as the logistics PIC for the Family Day event, coordinating equipment, flow, and operational readiness.</p><div class="evidence-links"><a href="https://docs.google.com/spreadsheets/d/11hv-vfEKN5WLEdy6cpEZcvqI92glbr1qP_-7fUg_k9I/edit?gid=909442532#gid=909442532" target="_blank" rel="noreferrer" data-i18n="activityFileLabel">Activity File</a></div></div><div class="employee-card"><span class="card-number">02</span><h2 data-i18n="handballTitle">Handball Referee for Class Meeting</h2><p data-i18n="handballText">Served as a handball referee during Class Meeting and helped ensure the match ran fairly and smoothly.</p><div class="evidence-links"><a href="#" data-i18n="evidencePhotoLabel">Evidence Photo</a></div></div></div></section>
-      <section class="employee-panel" data-employee-panel="development"><h2 data-i18n="professionalTitle">Professional Development</h2><div class="employee-evidence"><div class="employee-card"><span class="card-number">01</span><h2 data-i18n="rustCourseTitle">Rust Programming Course</h2><p data-i18n="rustCourseText">Completed the Programmer Zaman Now course on Rust programming from beginner concepts through advanced implementation.</p></div><div class="employee-card"><span class="card-number">02</span><h2 data-i18n="networkCourseTitle">Fundamental Network Engineer Course</h2><p data-i18n="networkCourseText">Completed the Course Net program covering the fundamental knowledge and practices of network engineering.</p></div></div></section>
-      <section class="employee-panel" data-employee-panel="appreciation"><h2 data-i18n="appreciationTitle">Appreciation</h2><div class="employee-evidence"><div class="employee-card"><span class="card-number">01</span><h2 data-i18n="appreciationItemTitle">Contribution Recognition</h2><p data-i18n="appreciationItemText">Recognition record and supporting document will be displayed here.</p><div class="evidence-links"><a href="#" data-i18n="recognitionLabel">Recognition</a><a href="#" data-i18n="supportingFileLabel">Supporting File</a></div></div></div></section>
+          <section class="employee-panel is-active" data-employee-panel="role">
+            <h2 data-i18n="roleTitle">Role &amp; Responsibilities</h2>
+            <div class="employee-responsibility-list">
+              <article
+                class="employee-work-slide employee-card responsibility-card is-active"
+              >
+                <span class="card-number">01</span>
+                <h2 data-i18n="roleItemTitle">
+                  Fullstack Application Development
+                </h2>
+                <div class="responsibility-details">
+                  <div>
+                    <span class="detail-label" data-i18n="mainTaskLabel"
+                      >Main task</span
+                    >
+                    <p data-i18n="fullstackTask">
+                      Develop internal applications end-to-end as a Fullstack
+                      Developer.
+                    </p>
+                  </div>
+                  <div>
+                    <span class="detail-label" data-i18n="executionLabel"
+                      >Execution</span
+                    >
+                    <p data-i18n="fullstackExecution">
+                      Translate requirements into data structures, APIs,
+                      interfaces, tests, and documentation.
+                    </p>
+                  </div>
+                  <div>
+                    <span class="detail-label" data-i18n="achievementLabel"
+                      >Achievements</span
+                    >
+                    <p data-i18n="fullstackAchievement">
+                      MWS Data Center, MWS Hub, SSO for existing apps, and
+                      centralized role management.
+                    </p>
+                  </div>
+                </div>
+                <div class="evidence-links">
+                  <a href="#" data-i18n="roleEvidenceLink">Work Samples</a>
+                </div>
+              </article>
+              <article
+                class="employee-work-slide employee-card responsibility-card"
+              >
+                <span class="card-number">02</span>
+                <h2 data-i18n="deploymentTitle">
+                  Deployment, DevOps &amp; Production Delivery
+                </h2>
+                <div class="responsibility-details">
+                  <div>
+                    <span class="detail-label" data-i18n="mainTaskLabel"
+                      >Main task</span
+                    >
+                    <p data-i18n="deploymentTask">
+                      Prepare, configure, and deploy internal applications to
+                      production.
+                    </p>
+                  </div>
+                  <div>
+                    <span class="detail-label" data-i18n="executionLabel"
+                      >Execution</span
+                    >
+                    <p data-i18n="deploymentExecution">
+                      Configure servers through Komodo, manage CI/CD pipelines,
+                      verify environments, and monitor releases.
+                    </p>
+                  </div>
+                  <div>
+                    <span class="detail-label" data-i18n="achievementLabel"
+                      >Achievements</span
+                    >
+                    <p data-i18n="deploymentAchievement">
+                      Delivered applications from initial setup through stable
+                      production availability.
+                    </p>
+                  </div>
+                </div>
+                <div class="evidence-links">
+                  <a href="#" data-i18n="deploymentEvidence"
+                    >Release Evidence</a
+                  >
+                </div>
+              </article>
+              <article
+                class="employee-work-slide employee-card responsibility-card"
+              >
+                <span class="card-number">03</span>
+                <h2 data-i18n="maintenanceTitle">
+                  Application Maintenance &amp; Improvement
+                </h2>
+                <div class="responsibility-details">
+                  <div>
+                    <span class="detail-label" data-i18n="mainTaskLabel"
+                      >Main task</span
+                    >
+                    <p data-i18n="maintenanceTask">
+                      Maintain existing applications, fix bugs, and deliver
+                      feature updates.
+                    </p>
+                  </div>
+                  <div>
+                    <span class="detail-label" data-i18n="executionLabel"
+                      >Execution</span
+                    >
+                    <p data-i18n="maintenanceExecution">
+                      Monitor errors, investigate issues, implement fixes, test
+                      regressions, and document releases.
+                    </p>
+                  </div>
+                  <div>
+                    <span class="detail-label" data-i18n="achievementLabel"
+                      >Achievements</span
+                    >
+                    <p data-i18n="maintenanceAchievement">
+                      Improved the reliability and usability of Daily Check-in,
+                      MTSS, SADE, WOKO, and other internal applications.
+                    </p>
+                  </div>
+                </div>
+                <div class="evidence-links">
+                  <a href="#" data-i18n="maintenanceEvidence"
+                    >Maintenance Records</a
+                  >
+                </div>
+              </article>
+            </div>
+            <div
+              class="responsibility-pagination"
+              aria-label="Responsibility navigation"
+            >
+              <button
+                id="responsibility-prev"
+                type="button"
+                aria-label="Previous responsibility"
+              >
+                ‹</button
+              ><span id="responsibility-counter">01 / 03</span
+              ><button
+                id="responsibility-next"
+                type="button"
+                aria-label="Next responsibility"
+              >
+                ›
+              </button>
+            </div>
+          </section>
+          <section class="employee-panel" data-employee-panel="projects">
+            <h2 data-i18n="projectsTitle">Cross-Unit Projects</h2>
+            <div class="employee-evidence">
+              <div class="employee-card">
+                <span class="card-number">01</span>
+                <h2 data-i18n="centralDatabaseTeamCareTitle">
+                  Central Database for Team CARE
+                </h2>
+                <p data-i18n="centralDatabaseTeamCareText">
+                  Built an internal employee data application used by Team CARE
+                  to manage and access employee information in one structured
+                  platform.
+                </p>
+                <div class="evidence-links">
+                  <a
+                    href="https://github.com/MWS-MAD-Labs/mws-central-database-user/edit/main/README.md"
+                    target="_blank"
+                    rel="noreferrer"
+                    data-i18n="documentLabel"
+                    >Document</a
+                  >
+                </div>
+              </div>
+              <div class="employee-card">
+                <span class="card-number">02</span>
+                <h2 data-i18n="projectTwoTitle">Team Collaboration</h2>
+                <p data-i18n="projectTwoText">
+                  Coordinated feedback, revisions, and delivery with design and
+                  product stakeholders.
+                </p>
+                <div class="evidence-links">
+                  <a href="#" data-i18n="meetingNotesLabel">Meeting Notes</a
+                  ><a href="#" data-i18n="outcomeLabel">Outcome</a>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="employee-panel" data-employee-panel="others">
+            <h2 data-i18n="othersTitle">Others</h2>
+            <div class="employee-evidence">
+              <div class="employee-card">
+                <span class="card-number">01</span>
+                <h2 data-i18n="picLogisticsTitle">
+                  PIC Logistics for Family Day
+                </h2>
+                <span class="employee-card-date" data-i18n="familyDayDate"
+                  >5 December 2026</span
+                >
+                <p data-i18n="picLogisticsText">
+                  Served as the logistics PIC for the Family Day event,
+                  coordinating equipment, flow, and operational readiness.
+                </p>
+                <div class="evidence-links">
+                  <a
+                    href="https://docs.google.com/spreadsheets/d/11hv-vfEKN5WLEdy6cpEZcvqI92glbr1qP_-7fUg_k9I/edit?gid=909442532#gid=909442532"
+                    target="_blank"
+                    rel="noreferrer"
+                    data-i18n="activityFileLabel"
+                    >Activity File</a
+                  >
+                </div>
+              </div>
+              <div class="employee-card">
+                <span class="card-number">02</span>
+                <h2 data-i18n="handballTitle">
+                  Handball Referee for Class Meeting
+                </h2>
+                <span class="employee-card-date" data-i18n="handballDate"
+                  >4 December 2026</span
+                >
+                <p data-i18n="handballText">
+                  Served as a handball referee during Class Meeting and helped
+                  ensure the match ran fairly and smoothly.
+                </p>
+                <div class="evidence-links">
+                  <a href="#" data-i18n="evidencePhotoLabel">Evidence Photo</a>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="employee-panel" data-employee-panel="development">
+            <h2 data-i18n="professionalTitle">Professional Development</h2>
+            <div class="employee-evidence">
+              <div class="employee-card">
+                <span class="card-number">01</span>
+                <h2 data-i18n="rustCourseTitle">Rust Programming Course</h2>
+                <p data-i18n="rustCourseText">
+                  Completed the Programmer Zaman Now Rust programming course,
+                  developing a stronger understanding of Rust fundamentals,
+                  ownership, error handling, and practical implementation
+                  through more advanced programming exercises.
+                </p>
+              </div>
+              <div class="employee-card">
+                <span class="card-number">02</span>
+                <h2 data-i18n="networkCourseTitle">
+                  Fundamental Network Engineer Course
+                </h2>
+                <p data-i18n="networkCourseText">
+                  Completed the Course Net program by studying core networking
+                  concepts, communication protocols, IP addressing, routing
+                  fundamentals, and practical approaches to network
+                  troubleshooting and infrastructure support.
+                </p>
+              </div>
+              <div class="employee-card">
+                <span class="card-number">03</span>
+                <h2 data-i18n="googleEducatorTitle">
+                  Google Certified Educator Level 1
+                </h2>
+                <p data-i18n="googleEducatorText">
+                  Completed the Google Certified Educator Level 1
+                  certification, demonstrating the ability to use Google tools
+                  to support digital learning, collaboration, communication,
+                  and organized classroom or workplace workflows.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="employee-panel" data-employee-panel="appreciation">
+            <h2 data-i18n="appreciationTitle">Appreciation</h2>
+            <div class="employee-evidence">
+              <div class="employee-card empty-evidence-card">
+                <span class="card-number">01</span>
+                <h2 data-i18n="noRecognitionTitle">No Recognition Record</h2>
+                <p data-i18n="noRecognitionText">
+                  No appreciation record is available yet.
+                </p>
+              </div>
+            </div>
+          </section>
         </div>
-        <button id="employee-next" class="profile-arrow" type="button" aria-label="Next employee tab"><span aria-hidden="true">›</span></button>
+        <button
+          id="employee-next"
+          class="profile-arrow"
+          type="button"
+          aria-label="Next employee tab"
+        >
+          <span aria-hidden="true">›</span>
+        </button>
       </div>
     </main>
-<footer class="site-footer"><div class="site-footer-grid"><a class="footer-brand" href="index.html" aria-label="Rizqi Sabilla home"><img src="assets/Artboard%201%404x.png" alt="Rizqi Sabilla logo" /></a><div class="footer-column"><span class="footer-label">Tech Stack</span><div class="footer-stack"><span>TypeScript</span><span>Bun</span><span>Hono</span><span>Postgres</span><span>React</span><span>Prisma</span><span>Zod</span><span>Svelte</span><span>Tailwind</span><span>Rust</span><span>Java</span></div></div><div class="footer-column footer-links-column"><span class="footer-label">Connect</span><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></div><div class="footer-bottom"><span>© 2026 Rizqi Sabilla.</span><span>Built with <i aria-hidden="true">♥</i></span></div></footer>
-    <div class="achievement-modal" id="employee-evidence-modal" aria-hidden="true"><div class="achievement-modal-panel" role="dialog" aria-modal="true" aria-labelledby="employee-modal-title"><button class="achievement-modal-close" id="employee-modal-close" type="button" aria-label="Close evidence preview">×</button><h2 id="employee-modal-title"></h2><div class="achievement-meta"><span id="employee-modal-label" data-i18n="evidenceLabel">Evidence</span><span id="employee-modal-status" data-i18n="supportingFileLabel">Supporting File</span></div><div class="employee-modal-details" id="employee-modal-details"></div><p id="employee-modal-description"></p><div class="achievement-modal-media" id="employee-modal-media"><span data-i18n="evidenceMediaLabel">Evidence Photo / Screenshot</span></div><div class="evidence-links" id="employee-modal-links"></div></div></div>
+    <footer class="site-footer is-open">
+      <div class="site-footer-grid">
+        <a
+          class="footer-brand"
+          href="index.html"
+          aria-label="Rizqi Sabilla home"
+          ><img src="assets/Artboard%201%404x.png" alt="Rizqi Sabilla logo"
+        /></a>
+        <div class="footer-column">
+          <span class="footer-label">Tech Stack</span>
+          <div class="footer-stack">
+            <span>TypeScript</span><span>Bun</span><span>Hono</span
+            ><span>Postgres</span><span>React</span><span>Prisma</span
+            ><span>Zod</span><span>Svelte</span><span>Tailwind</span
+            ><span>Rust</span><span>Java</span>
+          </div>
+        </div>
+        <div class="footer-column footer-links-column">
+          <span class="footer-label">Connect</span
+          ><a href="https://github.com/" target="_blank" rel="noreferrer"
+            >GitHub <span aria-hidden="true">↗</span></a
+          ><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"
+            >LinkedIn <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </div>
+    </footer>
+    <div
+      class="achievement-modal"
+      id="employee-evidence-modal"
+      aria-hidden="true"
+    >
+      <div
+        class="achievement-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="employee-modal-title"
+      >
+        <button
+          class="achievement-modal-close"
+          id="employee-modal-close"
+          type="button"
+          aria-label="Close evidence preview"
+        >
+          ×
+        </button>
+        <h2 id="employee-modal-title"></h2>
+        <div class="achievement-meta">
+          <span id="employee-modal-label" data-i18n="evidenceLabel"
+            >Evidence</span
+          ><span id="employee-modal-status" data-i18n="supportingFileLabel"
+            >Supporting File</span
+          >
+        </div>
+        <div class="employee-modal-details" id="employee-modal-details"></div>
+        <p id="employee-modal-description"></p>
+        <div class="achievement-modal-media" id="employee-modal-media">
+          <span data-i18n="evidenceMediaLabel"
+            >Evidence Photo / Screenshot</span
+          >
+        </div>
+        <div class="evidence-links" id="employee-modal-links"></div>
+      </div>
+    </div>
     <script>
       const copy = {
-        en: { back: "← Back", title: "Employee", tabRole: "Role & Responsibility", tabProjects: "Cross-Unit Projects", tabOthers: "Others", tabDevelopment: "Professional Development", tabAppreciation: "Appreciation", roleTitle: "Role & Responsibility", roleItemTitle: "Product & Web Development", roleItemText: "Build responsive interfaces, maintain frontend quality, and document completed work.", roleEvidenceTitle: "Supporting Evidence", roleEvidenceText: "Job description, work reports, screenshots, and links to completed deliverables.", projectsTitle: "Cross-Unit Projects", projectOneTitle: "Portfolio Platform", projectOneText: "Contributed to structure, interface implementation, and documentation for a modular portfolio platform.", projectTwoTitle: "Team Collaboration", projectTwoText: "Coordinated feedback, revisions, and delivery with design and product stakeholders.", othersTitle: "Others", othersItemTitle: "Activity Coordinator", othersItemText: "Planned activity flow, coordinated participants, and prepared the final documentation.", professionalTitle: "Professional Development", trainingTitle: "Frontend Accessibility Module", trainingText: "Applied semantic HTML, keyboard navigation, contrast checks, and reduced-motion support.", appreciationTitle: "Appreciation", appreciationItemTitle: "Contribution Recognition", appreciationItemText: "Recognition record and supporting document will be displayed here." },
-        id: { back: "← Kembali", title: "Employee", tabRole: "Peran & Tanggung Jawab", tabProjects: "Proyek Lintas Unit", tabOthers: "Lainnya", tabDevelopment: "Pengembangan Profesional", tabAppreciation: "Apresiasi", roleTitle: "Peran & Tanggung Jawab", roleItemTitle: "Product & Web Development", roleItemText: "Membangun antarmuka responsif, menjaga kualitas frontend, dan mendokumentasikan pekerjaan.", roleEvidenceTitle: "Bukti Pendukung", roleEvidenceText: "Deskripsi pekerjaan, laporan kerja, screenshot, dan tautan hasil kerja.", projectsTitle: "Proyek Lintas Unit", projectOneTitle: "Platform Portfolio", projectOneText: "Berkontribusi pada struktur, implementasi antarmuka, dan dokumentasi platform portfolio modular.", projectTwoTitle: "Kolaborasi Tim", projectTwoText: "Mengkoordinasikan feedback, revisi, dan delivery bersama stakeholder desain dan produk.", othersTitle: "Lainnya", othersItemTitle: "Koordinator Kegiatan", othersItemText: "Merancang alur kegiatan, mengoordinasikan peserta, dan menyiapkan dokumentasi akhir.", professionalTitle: "Pengembangan Profesional", trainingTitle: "Modul Aksesibilitas Frontend", trainingText: "Menerapkan semantic HTML, navigasi keyboard, pemeriksaan kontras, dan reduced motion.", appreciationTitle: "Apresiasi", appreciationItemTitle: "Pengakuan Kontribusi", appreciationItemText: "Catatan penghargaan dan dokumen pendukung akan ditampilkan di sini." }
+        en: {
+          back: "← Back",
+          title: "Employee",
+          tabRole: "Role & Responsibility",
+          tabProjects: "Cross-Unit Projects",
+          tabOthers: "Others",
+          tabDevelopment: "Professional Development",
+          tabAppreciation: "Appreciation",
+          roleTitle: "Role & Responsibility",
+          roleItemTitle: "Product & Web Development",
+          roleItemText:
+            "Build responsive interfaces, maintain frontend quality, and document completed work.",
+          roleEvidenceTitle: "Supporting Evidence",
+          roleEvidenceText:
+            "Job description, work reports, screenshots, and links to completed deliverables.",
+          projectsTitle: "Cross-Unit Projects",
+          projectOneTitle: "Portfolio Platform",
+          projectOneText:
+            "Contributed to structure, interface implementation, and documentation for a modular portfolio platform.",
+          projectTwoTitle: "Team Collaboration",
+          projectTwoText:
+            "Coordinated feedback, revisions, and delivery with design and product stakeholders.",
+          othersTitle: "Others",
+          othersItemTitle: "Activity Coordinator",
+          othersItemText:
+            "Planned activity flow, coordinated participants, and prepared the final documentation.",
+          professionalTitle: "Professional Development",
+          trainingTitle: "Frontend Accessibility Module",
+          trainingText:
+            "Applied semantic HTML, keyboard navigation, contrast checks, and reduced-motion support.",
+          appreciationTitle: "Appreciation",
+          appreciationItemTitle: "Contribution Recognition",
+          appreciationItemText:
+            "Recognition record and supporting document will be displayed here.",
+        },
+        id: {
+          back: "← Kembali",
+          title: "Employee",
+          tabRole: "Peran & Tanggung Jawab",
+          tabProjects: "Proyek Lintas Unit",
+          tabOthers: "Lainnya",
+          tabDevelopment: "Pengembangan Profesional",
+          tabAppreciation: "Apresiasi",
+          roleTitle: "Peran & Tanggung Jawab",
+          roleItemTitle: "Product & Web Development",
+          roleItemText:
+            "Membangun antarmuka responsif, menjaga kualitas frontend, dan mendokumentasikan pekerjaan.",
+          roleEvidenceTitle: "Bukti Pendukung",
+          roleEvidenceText:
+            "Deskripsi pekerjaan, laporan kerja, screenshot, dan tautan hasil kerja.",
+          projectsTitle: "Proyek Lintas Unit",
+          projectOneTitle: "Platform Portfolio",
+          projectOneText:
+            "Berkontribusi pada struktur, implementasi antarmuka, dan dokumentasi platform portfolio modular.",
+          projectTwoTitle: "Kolaborasi Tim",
+          projectTwoText:
+            "Mengkoordinasikan feedback, revisi, dan delivery bersama stakeholder desain dan produk.",
+          othersTitle: "Lainnya",
+          othersItemTitle: "Koordinator Kegiatan",
+          othersItemText:
+            "Merancang alur kegiatan, mengoordinasikan peserta, dan menyiapkan dokumentasi akhir.",
+          professionalTitle: "Pengembangan Profesional",
+          trainingTitle: "Modul Aksesibilitas Frontend",
+          trainingText:
+            "Menerapkan semantic HTML, navigasi keyboard, pemeriksaan kontras, dan reduced motion.",
+          appreciationTitle: "Apresiasi",
+          appreciationItemTitle: "Pengakuan Kontribusi",
+          appreciationItemText:
+            "Catatan penghargaan dan dokumen pendukung akan ditampilkan di sini.",
+        },
       };
-      Object.assign(copy.en, { tabRole: "Role & Responsibilities", roleTitle: "Role & Responsibilities", roleItemTitle: "Fullstack Application Development", mainTaskLabel: "Main task", executionLabel: "Execution", achievementLabel: "Achievements", fullstackTask: "Develop internal applications end-to-end as a Fullstack Developer.", fullstackExecution: "Translate requirements into data structures, APIs, interfaces, tests, and documentation.", fullstackAchievement: "MWS Data Center, MWS Hub, SSO for existing apps, and centralized role management.", roleEvidenceLink: "Work Samples", deploymentTitle: "Deployment, DevOps & Production Delivery", deploymentTask: "Prepare, configure, and deploy internal applications to production.", deploymentExecution: "Configure servers through Komodo, manage CI/CD pipelines, verify environments, and monitor releases.", deploymentAchievement: "Delivered applications from initial setup through stable production availability.", deploymentEvidence: "Release Evidence", maintenanceTitle: "Application Maintenance & Improvement", maintenanceTask: "Maintain existing applications, fix bugs, and deliver feature updates.", maintenanceExecution: "Monitor errors, investigate issues, implement fixes, test regressions, and document releases.", maintenanceAchievement: "Improved the reliability and usability of Daily Check-in, MTSS, SADE, WOKO, and other internal applications.", maintenanceEvidence: "Maintenance Records" });
-      Object.assign(copy.id, { tabRole: "Peran & Tanggung Jawab", tabOthers: "Lainnya", roleTitle: "Peran & Tanggung Jawab", roleItemTitle: "Pengembangan Aplikasi Fullstack", mainTaskLabel: "Tugas utama", executionLabel: "Pelaksanaan", achievementLabel: "Pencapaian", fullstackTask: "Mengembangkan aplikasi internal dari awal hingga produksi sebagai Developer Fullstack.", fullstackExecution: "Menerjemahkan kebutuhan menjadi struktur data, API, antarmuka, pengujian, dan dokumentasi.", fullstackAchievement: "MWS Data Center, MWS Hub, SSO untuk aplikasi yang sudah ada, dan pengelolaan peran terpusat.", roleEvidenceLink: "Contoh Hasil Kerja", deploymentTitle: "Penerapan, DevOps & Rilis Produksi", deploymentTask: "Menyiapkan, mengonfigurasi, dan menerapkan aplikasi internal ke lingkungan produksi.", deploymentExecution: "Mengonfigurasi server melalui Komodo, mengelola pipeline CI/CD, memeriksa lingkungan, dan memantau rilis.", deploymentAchievement: "Mengantarkan aplikasi dari tahap persiapan hingga tersedia secara stabil di produksi.", deploymentEvidence: "Bukti Rilis", maintenanceTitle: "Pemeliharaan & Peningkatan Aplikasi", maintenanceTask: "Memelihara aplikasi yang sudah ada, memperbaiki bug, dan mengerjakan pembaruan fitur.", maintenanceExecution: "Memantau error, menelusuri masalah, menerapkan perbaikan, melakukan pengujian regresi, dan mendokumentasikan rilis.", maintenanceAchievement: "Meningkatkan keandalan dan kemudahan penggunaan Daily Check-in, MTSS, SADE, WOKO, serta aplikasi internal lainnya.", maintenanceEvidence: "Catatan Pemeliharaan" });
-      Object.assign(copy.en, { centralDatabaseTeamCareTitle: "Central Database for Team CARE", centralDatabaseTeamCareText: "Built an internal employee data application used by Team CARE to manage and access employee information in one structured platform.", documentLabel: "Document", meetingNotesLabel: "Meeting Notes", outcomeLabel: "Outcome", picLogisticsTitle: "PIC Logistics for Family Day", picLogisticsText: "Served as the logistics PIC for the Family Day event, coordinating equipment, flow, and operational readiness.", activityFileLabel: "Activity File", handballTitle: "Handball Referee for Class Meeting", handballText: "Served as a handball referee during Class Meeting and helped ensure the match ran fairly and smoothly.", evidencePhotoLabel: "Evidence Photo", rustCourseTitle: "Rust Programming Course", rustCourseText: "Completed the Programmer Zaman Now course on Rust programming from beginner concepts through advanced implementation.", networkCourseTitle: "Fundamental Network Engineer Course", networkCourseText: "Completed the Course Net program covering the fundamental knowledge and practices of network engineering.", contributionLabel: "Contribution", responsibilityLabel: "Responsibility", applicationLabel: "Application", recognitionLabel: "Recognition" });
-      Object.assign(copy.id, { centralDatabaseTeamCareTitle: "Central Database untuk Team CARE", centralDatabaseTeamCareText: "Membangun aplikasi data karyawan internal yang digunakan Team CARE untuk mengelola dan mengakses informasi karyawan dalam satu platform yang terstruktur.", documentLabel: "Dokumen", meetingNotesLabel: "Catatan Rapat", outcomeLabel: "Hasil", picLogisticsTitle: "PIC Logistik untuk Family Day", picLogisticsText: "Menjadi PIC logistik untuk acara Family Day dengan mengoordinasikan perlengkapan, alur kegiatan, dan kesiapan operasional.", activityFileLabel: "File Kegiatan", handballTitle: "Wasit Handball untuk Class Meeting", handballText: "Menjadi wasit handball saat Class Meeting dan membantu memastikan pertandingan berjalan adil serta lancar.", evidencePhotoLabel: "Foto Bukti", rustCourseTitle: "Kursus Pemrograman Rust", rustCourseText: "Menyelesaikan kursus Rust dari Programmer Zaman Now yang membahas konsep dasar hingga implementasi lanjutan.", networkCourseTitle: "Kursus Dasar Network Engineer", networkCourseText: "Menyelesaikan program Course Net yang membahas pengetahuan dan praktik dasar rekayasa jaringan.", contributionLabel: "Kontribusi", responsibilityLabel: "Tanggung Jawab", applicationLabel: "Penerapan", recognitionLabel: "Pengakuan" });
-      const languageButtons = document.querySelectorAll(".language-button"); const tabs = document.querySelectorAll(".employee-tab"); const panels = document.querySelectorAll(".employee-panel"); const previousButton = document.getElementById("employee-prev"); const nextButton = document.getElementById("employee-next");
-      const employeeModal = document.getElementById("employee-evidence-modal"); const employeeModalClose = document.getElementById("employee-modal-close"); const employeeModalMedia = document.getElementById("employee-modal-media"); const employeeModalTitle = document.getElementById("employee-modal-title"); const employeeModalDetails = document.getElementById("employee-modal-details"); const employeeModalDescription = document.getElementById("employee-modal-description"); const employeeModalLinks = document.getElementById("employee-modal-links");
+      Object.assign(copy.en, {
+        tabRole: "Role & Responsibilities",
+        roleTitle: "Role & Responsibilities",
+        roleItemTitle: "Fullstack Application Development",
+        mainTaskLabel: "Main task",
+        executionLabel: "Execution",
+        achievementLabel: "Achievements",
+        fullstackTask:
+          "Develop internal applications end-to-end as a Fullstack Developer.",
+        fullstackExecution:
+          "Translate requirements into data structures, APIs, interfaces, tests, and documentation.",
+        fullstackAchievement:
+          "MWS Data Center, MWS Hub, SSO for existing apps, and centralized role management.",
+        roleEvidenceLink: "Work Samples",
+        deploymentTitle: "Deployment, DevOps & Production Delivery",
+        deploymentTask:
+          "Prepare, configure, and deploy internal applications to production.",
+        deploymentExecution:
+          "Configure servers through Komodo, manage CI/CD pipelines, verify environments, and monitor releases.",
+        deploymentAchievement:
+          "Delivered applications from initial setup through stable production availability.",
+        deploymentEvidence: "Release Evidence",
+        maintenanceTitle: "Application Maintenance & Improvement",
+        maintenanceTask:
+          "Maintain existing applications, fix bugs, and deliver feature updates.",
+        maintenanceExecution:
+          "Monitor errors, investigate issues, implement fixes, test regressions, and document releases.",
+        maintenanceAchievement:
+          "Improved the reliability and usability of Daily Check-in, MTSS, SADE, WOKO, and other internal applications.",
+        maintenanceEvidence: "Maintenance Records",
+      });
+      Object.assign(copy.id, {
+        tabRole: "Peran & Tanggung Jawab",
+        tabOthers: "Lainnya",
+        roleTitle: "Peran & Tanggung Jawab",
+        roleItemTitle: "Pengembangan Aplikasi Fullstack",
+        mainTaskLabel: "Tugas utama",
+        executionLabel: "Pelaksanaan",
+        achievementLabel: "Pencapaian",
+        fullstackTask:
+          "Mengembangkan aplikasi internal dari awal hingga produksi sebagai Developer Fullstack.",
+        fullstackExecution:
+          "Menerjemahkan kebutuhan menjadi struktur data, API, antarmuka, pengujian, dan dokumentasi.",
+        fullstackAchievement:
+          "MWS Data Center, MWS Hub, SSO untuk aplikasi yang sudah ada, dan pengelolaan peran terpusat.",
+        roleEvidenceLink: "Contoh Hasil Kerja",
+        deploymentTitle: "Penerapan, DevOps & Rilis Produksi",
+        deploymentTask:
+          "Menyiapkan, mengonfigurasi, dan menerapkan aplikasi internal ke lingkungan produksi.",
+        deploymentExecution:
+          "Mengonfigurasi server melalui Komodo, mengelola pipeline CI/CD, memeriksa lingkungan, dan memantau rilis.",
+        deploymentAchievement:
+          "Mengantarkan aplikasi dari tahap persiapan hingga tersedia secara stabil di produksi.",
+        deploymentEvidence: "Bukti Rilis",
+        maintenanceTitle: "Pemeliharaan & Peningkatan Aplikasi",
+        maintenanceTask:
+          "Memelihara aplikasi yang sudah ada, memperbaiki bug, dan mengerjakan pembaruan fitur.",
+        maintenanceExecution:
+          "Memantau error, menelusuri masalah, menerapkan perbaikan, melakukan pengujian regresi, dan mendokumentasikan rilis.",
+        maintenanceAchievement:
+          "Meningkatkan keandalan dan kemudahan penggunaan Daily Check-in, MTSS, SADE, WOKO, serta aplikasi internal lainnya.",
+        maintenanceEvidence: "Catatan Pemeliharaan",
+      });
+      Object.assign(copy.en, {
+        centralDatabaseTeamCareTitle: "Central Database for Team CARE",
+        centralDatabaseTeamCareText:
+          "Built an internal employee data application used by Team CARE to manage and access employee information in one structured platform.",
+        documentLabel: "Document",
+        meetingNotesLabel: "Meeting Notes",
+        outcomeLabel: "Outcome",
+        picLogisticsTitle: "PIC Logistics for Family Day",
+        familyDayDate: "5 December 2026",
+        picLogisticsText:
+          "Served as the logistics PIC for the Family Day event, coordinating equipment, flow, and operational readiness.",
+        activityFileLabel: "Activity File",
+        handballTitle: "Handball Referee for Class Meeting",
+        handballDate: "4 December 2026",
+        handballText:
+          "Served as a handball referee during Class Meeting and helped ensure the match ran fairly and smoothly.",
+        evidencePhotoLabel: "Evidence Photo",
+        rustCourseTitle: "Rust Programming Course",
+        rustCourseText:
+          "Completed the Programmer Zaman Now Rust programming course, developing a stronger understanding of Rust fundamentals, ownership, error handling, and practical implementation through more advanced programming exercises.",
+        networkCourseTitle: "Fundamental Network Engineer Course",
+        networkCourseText:
+          "Completed the Course Net program by studying core networking concepts, communication protocols, IP addressing, routing fundamentals, and practical approaches to network troubleshooting and infrastructure support.",
+        googleEducatorTitle: "Google Certified Educator Level 1",
+        googleEducatorText:
+          "Completed the Google Certified Educator Level 1 certification, demonstrating the ability to use Google tools to support digital learning, collaboration, communication, and organized classroom or workplace workflows.",
+        contributionLabel: "Contribution",
+        responsibilityLabel: "Responsibility",
+        applicationLabel: "Application",
+        recognitionLabel: "Recognition",
+        noEvidenceLabel: "Not Found",
+        noRecognitionTitle: "No Recognition Record",
+        noRecognitionText: "No appreciation record is available yet.",
+      });
+      Object.assign(copy.id, {
+        centralDatabaseTeamCareTitle: "Central Database untuk Team CARE",
+        centralDatabaseTeamCareText:
+          "Membangun aplikasi data karyawan internal yang digunakan Team CARE untuk mengelola dan mengakses informasi karyawan dalam satu platform yang terstruktur.",
+        documentLabel: "Dokumen",
+        meetingNotesLabel: "Catatan Rapat",
+        outcomeLabel: "Hasil",
+        picLogisticsTitle: "PIC Logistik untuk Family Day",
+        familyDayDate: "5 Desember 2026",
+        picLogisticsText:
+          "Menjadi PIC logistik untuk acara Family Day dengan mengoordinasikan perlengkapan, alur kegiatan, dan kesiapan operasional.",
+        activityFileLabel: "File Kegiatan",
+        handballTitle: "Wasit Handball untuk Class Meeting",
+        handballDate: "4 Desember 2026",
+        handballText:
+          "Menjadi wasit handball saat Class Meeting dan membantu memastikan pertandingan berjalan adil serta lancar.",
+        evidencePhotoLabel: "Foto Bukti",
+        rustCourseTitle: "Kursus Pemrograman Rust",
+        rustCourseText:
+          "Menyelesaikan kursus pemrograman Rust dari Programmer Zaman Now dengan mempelajari dasar-dasar Rust, ownership, penanganan error, serta penerapan praktis melalui latihan pemrograman yang lebih lanjut.",
+        networkCourseTitle: "Kursus Dasar Network Engineer",
+        networkCourseText:
+          "Menyelesaikan program Course Net dengan mempelajari konsep dasar jaringan, protokol komunikasi, pengalamatan IP, dasar routing, serta pendekatan praktis untuk troubleshooting dan dukungan infrastruktur jaringan.",
+        googleEducatorTitle: "Google Certified Educator Level 1",
+        googleEducatorText:
+          "Menyelesaikan sertifikasi Google Certified Educator Level 1 yang menunjukkan kemampuan menggunakan berbagai tools Google untuk mendukung pembelajaran digital, kolaborasi, komunikasi, serta alur kerja yang lebih terorganisir.",
+        contributionLabel: "Kontribusi",
+        responsibilityLabel: "Tanggung Jawab",
+        applicationLabel: "Penerapan",
+        recognitionLabel: "Pengakuan",
+        noEvidenceLabel: "Tidak Ditemukan",
+        noRecognitionTitle: "Belum Ada Catatan Penghargaan",
+        noRecognitionText: "Belum ada catatan apresiasi yang tersedia.",
+      });
+      const languageButtons = document.querySelectorAll(".language-button");
+      const tabs = document.querySelectorAll(".employee-tab");
+      const panels = document.querySelectorAll(".employee-panel");
+      const previousButton = document.getElementById("employee-prev");
+      const nextButton = document.getElementById("employee-next");
+      const employeeModal = document.getElementById("employee-evidence-modal");
+      const employeeModalClose = document.getElementById(
+        "employee-modal-close",
+      );
+      const employeeModalMedia = document.getElementById(
+        "employee-modal-media",
+      );
+      const employeeModalTitle = document.getElementById(
+        "employee-modal-title",
+      );
+      const employeeModalDetails = document.getElementById(
+        "employee-modal-details",
+      );
+      const employeeModalDescription = document.getElementById(
+        "employee-modal-description",
+      );
+      const employeeModalLinks = document.getElementById(
+        "employee-modal-links",
+      );
       const employeeCards = document.querySelectorAll(".employee-card");
-      employeeCards.forEach((card) => { card.classList.add("has-evidence"); const mediaButton = document.createElement("button"); mediaButton.className = "employee-evidence-media"; mediaButton.type = "button"; mediaButton.textContent = "Evidence Photo / Screenshot"; card.prepend(mediaButton); card.addEventListener("click", (event) => { if (event.target.closest("a")) return; employeeModalMedia.textContent = mediaButton.textContent; employeeModalTitle.textContent = card.querySelector("h2").textContent; const detailBlocks = [...card.querySelectorAll(".responsibility-details > div")]; employeeModalDetails.innerHTML = detailBlocks.map((block) => `<div><span class="detail-label">${block.querySelector(".detail-label").textContent}</span><p>${block.querySelector("p").textContent}</p></div>`).join(""); employeeModalDetails.hidden = detailBlocks.length === 0; employeeModalDescription.hidden = detailBlocks.length > 0; employeeModalDescription.textContent = detailBlocks.length ? "" : card.querySelector("p").textContent; employeeModalLinks.innerHTML = card.querySelector(".evidence-links")?.innerHTML || ""; employeeModal.classList.add("is-open"); employeeModal.setAttribute("aria-hidden", "false"); }); });
-      function closeEmployeeModal() { employeeModal.classList.remove("is-open"); employeeModal.setAttribute("aria-hidden", "true"); }
-      employeeModalClose.addEventListener("click", closeEmployeeModal); employeeModal.addEventListener("click", (event) => { if (event.target === employeeModal) closeEmployeeModal(); });
+      employeeCards.forEach((card) => {
+        card.classList.add("has-evidence");
+        const mediaButton = document.createElement("button");
+        const hasNoEvidence = Boolean(
+          card.closest('[data-employee-panel="appreciation"]'),
+        );
+        mediaButton.className = `employee-evidence-media${hasNoEvidence ? " no-evidence" : ""}`;
+        mediaButton.type = "button";
+        if (hasNoEvidence) mediaButton.dataset.i18n = "noEvidenceLabel";
+        mediaButton.textContent = hasNoEvidence
+          ? copy.en.noEvidenceLabel
+          : "Evidence Photo / Screenshot";
+        card.prepend(mediaButton);
+        if (hasNoEvidence) return;
+        card.addEventListener("click", (event) => {
+          if (event.target.closest("a")) return;
+          employeeModalMedia.textContent = mediaButton.textContent;
+          employeeModalTitle.textContent = card.querySelector("h2").textContent;
+          const detailBlocks = [
+            ...card.querySelectorAll(".responsibility-details > div"),
+          ];
+          employeeModalDetails.innerHTML = detailBlocks
+            .map(
+              (block) =>
+                `<div><span class="detail-label">${block.querySelector(".detail-label").textContent}</span><p>${block.querySelector("p").textContent}</p></div>`,
+            )
+            .join("");
+          employeeModalDetails.hidden = detailBlocks.length === 0;
+          employeeModalDescription.hidden = detailBlocks.length > 0;
+          employeeModalDescription.textContent = detailBlocks.length
+            ? ""
+            : card.querySelector("p").textContent;
+          employeeModalLinks.innerHTML =
+            card.querySelector(".evidence-links")?.innerHTML || "";
+          employeeModal.classList.add("is-open");
+          employeeModal.setAttribute("aria-hidden", "false");
+        });
+      });
+      function closeEmployeeModal() {
+        employeeModal.classList.remove("is-open");
+        employeeModal.setAttribute("aria-hidden", "true");
+      }
+      employeeModalClose.addEventListener("click", closeEmployeeModal);
+      employeeModal.addEventListener("click", (event) => {
+        if (event.target === employeeModal) closeEmployeeModal();
+      });
       const meteorRain = document.getElementById("page-meteor-rain");
-      const meteorClockStart = 1700000000000; const meteorElapsed = (Date.now() - meteorClockStart) / 1000; document.documentElement.style.setProperty("--footer-line-delay", `-${meteorElapsed % 3.6}s`); const meteorRandom = (index, salt) => { const value = Math.sin(index * 91.17 + salt * 17.31) * 43758.5453; return value - Math.floor(value); };
-      for (let index = 0; index < 18; index += 1) { const meteor = document.createElement("span"); meteor.className = "page-meteor"; const duration = 2.5 + meteorRandom(index, 2) * 3; meteor.style.setProperty("--meteor-left", `${meteorRandom(index, 1) * 115 - 10}%`); meteor.style.setProperty("--meteor-length", `${45 + meteorRandom(index, 3) * 80}px`); meteor.style.setProperty("--meteor-duration", `${duration}s`); meteor.style.setProperty("--meteor-delay", `${-(meteorElapsed % duration)}s`); meteorRain.appendChild(meteor); }
-      function setLanguage(language) { document.documentElement.lang = language; document.documentElement.style.setProperty("--work-evidence-label", language === "id" ? '"Foto / Screenshot Bukti"' : '"Evidence Photo / Screenshot"'); document.querySelectorAll("[data-i18n]").forEach((element) => { element.textContent = copy[language][element.dataset.i18n]; }); languageButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.language === language)); }
-      languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language)));
-      function activateTab(index) { const selectedIndex = (index + tabs.length) % tabs.length; const selectedTab = tabs[selectedIndex]; tabs.forEach((item) => item.classList.toggle("is-active", item === selectedTab)); panels.forEach((panel) => panel.classList.toggle("is-active", panel.dataset.employeePanel === selectedTab.dataset.employeeTab)); selectedTab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" }); }
-      tabs.forEach((tab, index) => tab.addEventListener("click", () => activateTab(index)));
-      previousButton.addEventListener("click", () => activateTab([...tabs].findIndex((tab) => tab.classList.contains("is-active")) - 1));
-      nextButton.addEventListener("click", () => activateTab([...tabs].findIndex((tab) => tab.classList.contains("is-active")) + 1));
-      const responsibilitySlides = document.querySelectorAll(".responsibility-card"); const responsibilityPrevious = document.getElementById("responsibility-prev"); const responsibilityNext = document.getElementById("responsibility-next"); const responsibilityCounter = document.getElementById("responsibility-counter"); let responsibilityIndex = 0;
-      function showResponsibility(index) { responsibilityIndex = (index + responsibilitySlides.length) % responsibilitySlides.length; responsibilitySlides.forEach((slide, slideIndex) => slide.classList.toggle("is-active", slideIndex === responsibilityIndex)); responsibilityCounter.textContent = `${String(responsibilityIndex + 1).padStart(2, "0")} / ${String(responsibilitySlides.length).padStart(2, "0")}`; }
-      responsibilityPrevious.addEventListener("click", () => showResponsibility(responsibilityIndex - 1)); responsibilityNext.addEventListener("click", () => showResponsibility(responsibilityIndex + 1));
+      const meteorClockStart = 1700000000000;
+      const meteorElapsed = (Date.now() - meteorClockStart) / 1000;
+      document.documentElement.style.setProperty(
+        "--footer-line-delay",
+        `-${meteorElapsed % 3.6}s`,
+      );
+      const meteorRandom = (index, salt) => {
+        const value = Math.sin(index * 91.17 + salt * 17.31) * 43758.5453;
+        return value - Math.floor(value);
+      };
+      for (let index = 0; index < 18; index += 1) {
+        const meteor = document.createElement("span");
+        meteor.className = "page-meteor";
+        const duration = 2.5 + meteorRandom(index, 2) * 3;
+        meteor.style.setProperty(
+          "--meteor-left",
+          `${meteorRandom(index, 1) * 115 - 10}%`,
+        );
+        meteor.style.setProperty(
+          "--meteor-length",
+          `${45 + meteorRandom(index, 3) * 80}px`,
+        );
+        meteor.style.setProperty("--meteor-duration", `${duration}s`);
+        meteor.style.setProperty(
+          "--meteor-delay",
+          `${-(meteorElapsed % duration)}s`,
+        );
+        meteorRain.appendChild(meteor);
+      }
+      function setLanguage(language) {
+        document.documentElement.lang = language;
+        document.documentElement.style.setProperty(
+          "--work-evidence-label",
+          language === "id"
+            ? '"Foto / Screenshot Bukti"'
+            : '"Evidence Photo / Screenshot"',
+        );
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          element.textContent = copy[language][element.dataset.i18n];
+        });
+        languageButtons.forEach((button) =>
+          button.classList.toggle(
+            "is-active",
+            button.dataset.language === language,
+          ),
+        );
+      }
+      languageButtons.forEach((button) =>
+        button.addEventListener("click", () =>
+          setLanguage(button.dataset.language),
+        ),
+      );
+      function activateTab(index) {
+        const selectedIndex = (index + tabs.length) % tabs.length;
+        const selectedTab = tabs[selectedIndex];
+        tabs.forEach((item) =>
+          item.classList.toggle("is-active", item === selectedTab),
+        );
+        panels.forEach((panel) =>
+          panel.classList.toggle(
+            "is-active",
+            panel.dataset.employeePanel === selectedTab.dataset.employeeTab,
+          ),
+        );
+        selectedTab.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "nearest",
+        });
+      }
+      tabs.forEach((tab, index) =>
+        tab.addEventListener("click", () => activateTab(index)),
+      );
+      previousButton.addEventListener("click", () =>
+        activateTab(
+          [...tabs].findIndex((tab) => tab.classList.contains("is-active")) - 1,
+        ),
+      );
+      nextButton.addEventListener("click", () =>
+        activateTab(
+          [...tabs].findIndex((tab) => tab.classList.contains("is-active")) + 1,
+        ),
+      );
+      const responsibilitySlides = document.querySelectorAll(
+        ".responsibility-card",
+      );
+      const responsibilityPrevious = document.getElementById(
+        "responsibility-prev",
+      );
+      const responsibilityNext = document.getElementById("responsibility-next");
+      const responsibilityCounter = document.getElementById(
+        "responsibility-counter",
+      );
+      let responsibilityIndex = 0;
+      function showResponsibility(index) {
+        responsibilityIndex =
+          (index + responsibilitySlides.length) % responsibilitySlides.length;
+        responsibilitySlides.forEach((slide, slideIndex) =>
+          slide.classList.toggle(
+            "is-active",
+            slideIndex === responsibilityIndex,
+          ),
+        );
+        responsibilityCounter.textContent = `${String(responsibilityIndex + 1).padStart(2, "0")} / ${String(responsibilitySlides.length).padStart(2, "0")}`;
+      }
+      responsibilityPrevious.addEventListener("click", () =>
+        showResponsibility(responsibilityIndex - 1),
+      );
+      responsibilityNext.addEventListener("click", () =>
+        showResponsibility(responsibilityIndex + 1),
+      );
+      const employeeNavToggle = document.getElementById("employee-nav-toggle");
+      const employeePageNavigation = document.getElementById(
+        "employee-page-navigation",
+      );
+      const employeeNavBackdrop = document.getElementById(
+        "employee-nav-backdrop",
+      );
+      const closeEmployeeNavigation = () => {
+        employeePageNavigation.classList.remove("is-open");
+        employeeNavBackdrop.classList.remove("is-open");
+        employeeNavToggle.classList.remove("is-open");
+        employeeNavToggle.setAttribute("aria-expanded", "false");
+      };
+      employeeNavToggle.addEventListener("click", () => {
+        const isOpen = employeePageNavigation.classList.toggle("is-open");
+        employeeNavBackdrop.classList.toggle("is-open", isOpen);
+        employeeNavToggle.classList.toggle("is-open", isOpen);
+        employeeNavToggle.setAttribute("aria-expanded", String(isOpen));
+        employeeNavToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation" : "Open navigation",
+        );
+      });
+      employeeNavBackdrop.addEventListener("click", closeEmployeeNavigation);
+      employeePageNavigation
+        .querySelectorAll("[data-employee-target]")
+        .forEach((item) =>
+          item.addEventListener("click", () => {
+            activateTab(
+              [...tabs].findIndex(
+                (tab) =>
+                  tab.dataset.employeeTab === item.dataset.employeeTarget,
+              ),
+            );
+            closeEmployeeNavigation();
+          }),
+        );
     </script>
     <script src="footer.js"></script>
     <script src="evidence-gallery.js"></script>

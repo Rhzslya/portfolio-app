@@ -106,7 +106,7 @@ footer{border-top:4px solid var(--ink);background:var(--navy);color:#fff;text-al
 <header><div class="bar"><div class="brand" id="brand"></div><nav class="scroll" id="nav" aria-label="Site pages"></nav></div></header>
 <div class="banner" id="banner"></div>
 <main id="main"></main>
-<footer>Rizqi Sabilla · Employee Portfolio · Semester 1, 2025/2026 · All evidence links open in Google Drive</footer>
+<footer>Rizqi Sabilla · Employee Portfolio · Semester 1, 2026/2027 · All evidence links open in Google Drive</footer>
 <script>
 {
 /* ---------- pixel sprites ---------- */
@@ -170,7 +170,7 @@ home(){
   return `
   <section class="frame dark"><div class="hud">
     <div>${spr("hero",5)}</div>
-    <div><h2 style="margin:0 0 6px;font-size:15px">Rizqi Sabilla</h2><div>Class: Web Developer · IT Team</div><div style="color:var(--gold)">Lv. 3 · Semester 1, 2025/2026</div></div>
+    <div><h2 style="margin:0 0 6px;font-size:15px">Rizqi Sabilla</h2><div>Class: Web Developer · IT Team</div><div style="color:var(--gold)">Lv. 3 · Semester 1, 2026/2027</div></div>
     <div class="hud3"><div class="stat"><span>Semester</span><span class="meter hp"><i style="width:100%"></i></span><span>6/6</span></div><div class="stat"><span>Quests logged</span><span class="meter xp"><i style="width:88%"></i></span><span>8/9</span></div></div>
   </div></section>
   <div class="dialog">Welcome, assessor! Each location on the map is one menu of this portfolio. Every achievement comes with evidence you can open in Google Drive.</div>
@@ -219,7 +219,7 @@ save(){
 };
 
 const nav=document.getElementById("nav"),main=document.getElementById("main"),banner=document.getElementById("banner");
-document.getElementById("brand").innerHTML=`${spr("hero",2)}<span>Rizqi's Quest<small>Semester 1 · 2025/2026</small></span>`;
+document.getElementById("brand").innerHTML=`${spr("hero",2)}<span>Rizqi's Quest<small>Semester 1 · 2026/2027</small></span>`;
 nav.innerHTML=pages.map(p=>`<a href="#${p.id}" data-id="${p.id}">${p.nav}</a>`).join("");
 function show(){
   const id=byId[location.hash.slice(1)]?location.hash.slice(1):"home",p=byId[id];

@@ -18,10 +18,7 @@
       "assets/work-scope/t1-3.png",
       "assets/work-scope/t1-4.png",
     ],
-    [
-      "assets/work-scope/t2-1.png",
-      "assets/work-scope/t2-2.png",
-    ],
+    ["assets/work-scope/t2-1.png", "assets/work-scope/t2-2.png"],
     [
       "assets/work-scope/t3-1.png",
       "assets/work-scope/t3-2.png",
@@ -30,10 +27,7 @@
     ],
   ];
 
-  const crossUnitEvidence = [
-    ["assets/cross-unit/central-database-team-care.png"],
-    [],
-  ];
+  const crossUnitEvidence = [["assets/cross-unit/cross-unit-central.png"], []];
 
   const otherEvidence = [
     ["assets/others/family-day.jpg"],
@@ -43,17 +37,23 @@
   const professionalEvidence = [
     ["assets/professional-development/rust-programming-course-certificate.png"],
     ["assets/professional-development/fundamental-network-engineer.png"],
+    ["assets/professional-development/google-certificate.png"],
   ];
 
   const profileEvidence = [
     [
-      "assets/achievements/central-database.png",
       "assets/evidence/central-database-dashboard.png",
       "assets/evidence/evidence-mws-code.png",
       "assets/evidence/evidence-mws-github.png",
     ],
-    ["assets/achievements/mws-hub.png", "assets/evidence/evidence-mws-login.png"],
-    ["assets/achievements/unified-sso.png", "assets/evidence/evidence-mws-login.png"],
+    [
+      "assets/achievements/mws-hub.png",
+      "assets/evidence/evidence-mws-login.png",
+    ],
+    [
+      "assets/achievements/unified-sso.png",
+      "assets/evidence/evidence-mws-login.png",
+    ],
     ["assets/achievements/learnspace.png"],
   ];
 
@@ -65,17 +65,32 @@
   };
 
   const dynamicDetailTranslations = {
-    en: { contributionLabel: "Contribution", responsibilityLabel: "Responsibility", applicationLabel: "Application", recognitionLabel: "Recognition" },
-    id: { contributionLabel: "Kontribusi", responsibilityLabel: "Tanggung Jawab", applicationLabel: "Penerapan", recognitionLabel: "Pengakuan" },
+    en: {
+      contributionLabel: "Contribution",
+      responsibilityLabel: "Responsibility",
+      applicationLabel: "Application",
+      recognitionLabel: "Recognition",
+    },
+    id: {
+      contributionLabel: "Kontribusi",
+      responsibilityLabel: "Tanggung Jawab",
+      applicationLabel: "Penerapan",
+      recognitionLabel: "Pengakuan",
+    },
   };
 
   const syncDynamicDetailLabels = () => {
     const language = document.documentElement.lang === "id" ? "id" : "en";
     document.querySelectorAll("[data-dynamic-i18n]").forEach((element) => {
-      element.textContent = dynamicDetailTranslations[language][element.dataset.dynamicI18n];
+      element.textContent =
+        dynamicDetailTranslations[language][element.dataset.dynamicI18n];
     });
     document.querySelectorAll(".employee-evidence-media").forEach((element) => {
-      const label = language === "id" ? "Foto / Screenshot Bukti" : "Evidence Photo / Screenshot";
+      if (element.classList.contains("no-evidence")) return;
+      const label =
+        language === "id"
+          ? "Foto / Screenshot Bukti"
+          : "Evidence Photo / Screenshot";
       const image = element.querySelector("img");
       if (image) {
         element.setAttribute("aria-label", `${label} preview`);
@@ -86,57 +101,85 @@
     });
   };
 
-  document.querySelectorAll(".employee-card:not(.responsibility-card)").forEach((card) => {
-    const panelType = card.closest(".employee-panel")?.dataset.employeePanel;
-    if (!panelType || !employeeDetailLabels[panelType]) return;
+  document
+    .querySelectorAll(".employee-card:not(.responsibility-card)")
+    .forEach((card) => {
+      const panelType = card.closest(".employee-panel")?.dataset.employeePanel;
+      if (!panelType || !employeeDetailLabels[panelType]) return;
 
-    card.classList.add("responsibility-card");
-    const paragraph = card.querySelector(":scope > p");
-    if (!paragraph) return;
+      card.classList.add("responsibility-card");
+      const paragraph = card.querySelector(":scope > p");
+      if (!paragraph) return;
 
-    const details = document.createElement("div");
-    details.className = "responsibility-details";
-    const detail = document.createElement("div");
-    const label = document.createElement("span");
-    label.className = "detail-label";
-    label.dataset.dynamicI18n = employeeDetailLabels[panelType];
-    label.textContent = dynamicDetailTranslations.en[employeeDetailLabels[panelType]];
-    paragraph.replaceWith(details);
-    detail.append(label, paragraph);
-    details.append(detail);
-  });
+      const details = document.createElement("div");
+      details.className = "responsibility-details";
+      const detail = document.createElement("div");
+      const label = document.createElement("span");
+      label.className = "detail-label";
+      label.dataset.dynamicI18n = employeeDetailLabels[panelType];
+      label.textContent =
+        dynamicDetailTranslations.en[employeeDetailLabels[panelType]];
+      paragraph.replaceWith(details);
+      detail.append(label, paragraph);
+      details.append(detail);
+    });
 
-  document.querySelectorAll(".language-button").forEach((button) => button.addEventListener("click", () => setTimeout(syncDynamicDetailLabels, 0)));
+  document
+    .querySelectorAll(".language-button")
+    .forEach((button) =>
+      button.addEventListener("click", () =>
+        setTimeout(syncDynamicDetailLabels, 0),
+      ),
+    );
   syncDynamicDetailLabels();
 
-  document.querySelectorAll(".employee-panel .employee-evidence").forEach((container) => {
-    const cards = [...container.querySelectorAll(":scope > .employee-card")];
-    if (cards.length < 2) return;
+  document
+    .querySelectorAll(".employee-panel .employee-evidence")
+    .forEach((container) => {
+      const cards = [...container.querySelectorAll(":scope > .employee-card")];
+      if (cards.length < 2) return;
 
-    container.classList.add("employee-evidence-paged");
-    let currentIndex = 0;
-    const pagination = document.createElement("div");
-    pagination.className = "employee-evidence-pagination is-visible";
-    pagination.setAttribute("aria-label", "Evidence card navigation");
-    pagination.innerHTML = `<button type="button" aria-label="Previous evidence card">‹</button><span>01 / ${String(cards.length).padStart(2, "0")}</span><button type="button" aria-label="Next evidence card">›</button>`;
-    container.insertAdjacentElement("afterend", pagination);
+      container.classList.add("employee-evidence-paged");
+      let currentIndex = 0;
+      const pagination = document.createElement("div");
+      pagination.className = "employee-evidence-pagination is-visible";
+      pagination.setAttribute("aria-label", "Evidence card navigation");
+      pagination.innerHTML = `<button type="button" aria-label="Previous evidence card">‹</button><span>01 / ${String(cards.length).padStart(2, "0")}</span><button type="button" aria-label="Next evidence card">›</button>`;
+      container.insertAdjacentElement("afterend", pagination);
 
-    const renderCards = () => {
-      cards.forEach((card, index) => card.classList.toggle("is-active", index === currentIndex));
-      pagination.querySelector("span").textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
-    };
-    pagination.querySelector("button:first-child").addEventListener("click", () => {
-      currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+      const renderCards = () => {
+        cards.forEach((card, index) =>
+          card.classList.toggle("is-active", index === currentIndex),
+        );
+        pagination.querySelector("span").textContent =
+          `${String(currentIndex + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+      };
+      pagination
+        .querySelector("button:first-child")
+        .addEventListener("click", () => {
+          currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+          renderCards();
+        });
+      pagination
+        .querySelector("button:last-child")
+        .addEventListener("click", () => {
+          currentIndex = (currentIndex + 1) % cards.length;
+          renderCards();
+        });
       renderCards();
     });
-    pagination.querySelector("button:last-child").addEventListener("click", () => {
-      currentIndex = (currentIndex + 1) % cards.length;
-      renderCards();
-    });
-    renderCards();
-  });
 
-  function setupGallery({ modal, media, cards, imageSets, imageId, counterId, previousId, nextId, label }) {
+  function setupGallery({
+    modal,
+    media,
+    cards,
+    imageSets,
+    imageId,
+    counterId,
+    previousId,
+    nextId,
+    label,
+  }) {
     if (!modal || !media || !cards.length) return;
 
     let currentImages = [];
@@ -154,8 +197,11 @@
         image.alt = `${label} ${currentIndex + 1}`;
         image.hidden = !currentImages.length;
       }
-      media.querySelector(".modal-gallery-label")?.toggleAttribute("hidden", Boolean(currentImages.length));
-      if (counter) counter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(currentImages.length || 1).padStart(2, "0")}`;
+      media
+        .querySelector(".modal-gallery-label")
+        ?.toggleAttribute("hidden", Boolean(currentImages.length));
+      if (counter)
+        counter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(currentImages.length || 1).padStart(2, "0")}`;
       previous?.classList.toggle("is-visible", hasGallery);
       next?.classList.toggle("is-visible", hasGallery);
       counter?.classList.toggle("is-visible", hasGallery);
@@ -177,7 +223,10 @@
         dots.className = "employee-evidence-dots";
         dots.setAttribute("aria-label", "Evidence photo pagination");
         dots.innerHTML = previewImages
-          .map((_, index) => `<button type="button" aria-label="Show evidence photo ${index + 1}" class="${index === 0 ? "is-active" : ""}"></button>`)
+          .map(
+            (_, index) =>
+              `<button type="button" aria-label="Show evidence photo ${index + 1}" class="${index === 0 ? "is-active" : ""}"></button>`,
+          )
           .join("");
         preview.insertAdjacentElement("afterend", dots);
 
@@ -188,12 +237,19 @@
           const image = preview.querySelector("img");
           if (!image) return;
           image.src = previewImages[previewIndex];
-          dots.querySelectorAll("button").forEach((dot, dotIndex) => dot.classList.toggle("is-active", dotIndex === previewIndex));
+          dots
+            .querySelectorAll("button")
+            .forEach((dot, dotIndex) =>
+              dot.classList.toggle("is-active", dotIndex === previewIndex),
+            );
         };
         const startPreview = () => {
           if (previewImages.length < 2) return;
           clearInterval(previewTimer);
-          previewTimer = setInterval(() => updatePreview(previewIndex + 1), 3600);
+          previewTimer = setInterval(
+            () => updatePreview(previewIndex + 1),
+            3600,
+          );
         };
         const pausePreview = () => clearInterval(previewTimer);
         dots.addEventListener("click", (event) => {
@@ -204,11 +260,19 @@
           startPreview();
         });
         let pointerStartX = null;
-        preview.addEventListener("pointerdown", (event) => { pointerStartX = event.clientX; });
+        preview.addEventListener("pointerdown", (event) => {
+          pointerStartX = event.clientX;
+        });
         preview.addEventListener("pointerup", (event) => {
-          if (pointerStartX === null || Math.abs(event.clientX - pointerStartX) < 30) return;
+          if (
+            pointerStartX === null ||
+            Math.abs(event.clientX - pointerStartX) < 30
+          )
+            return;
           event.stopPropagation();
-          updatePreview(previewIndex + (event.clientX < pointerStartX ? 1 : -1));
+          updatePreview(
+            previewIndex + (event.clientX < pointerStartX ? 1 : -1),
+          );
           startPreview();
           pointerStartX = null;
         });
@@ -218,6 +282,7 @@
       }
       card.addEventListener("click", () => {
         currentImages = imageSets[cardIndex] || [];
+        media.dataset.activeGallery = label;
         if (!currentImages.length) {
           const fallback = card.querySelector("img")?.getAttribute("src");
           if (fallback) currentImages = [fallback];
@@ -231,6 +296,7 @@
     });
 
     media.addEventListener("click", (event) => {
+      if (media.dataset.activeGallery !== label) return;
       if (event.target.closest(`#${previousId}`)) show(currentIndex - 1);
       if (event.target.closest(`#${nextId}`)) show(currentIndex + 1);
     });
@@ -251,7 +317,11 @@
   setupGallery({
     modal: document.getElementById("employee-evidence-modal"),
     media: document.getElementById("employee-modal-media"),
-    cards: [...document.querySelectorAll('[data-employee-panel="projects"] .employee-card')],
+    cards: [
+      ...document.querySelectorAll(
+        '[data-employee-panel="projects"] .employee-card',
+      ),
+    ],
     imageSets: crossUnitEvidence,
     imageId: "employee-modal-image",
     counterId: "employee-modal-counter",
@@ -263,7 +333,11 @@
   setupGallery({
     modal: document.getElementById("employee-evidence-modal"),
     media: document.getElementById("employee-modal-media"),
-    cards: [...document.querySelectorAll('[data-employee-panel="others"] .employee-card')],
+    cards: [
+      ...document.querySelectorAll(
+        '[data-employee-panel="others"] .employee-card',
+      ),
+    ],
     imageSets: otherEvidence,
     imageId: "employee-modal-image",
     counterId: "employee-modal-counter",
@@ -275,7 +349,11 @@
   setupGallery({
     modal: document.getElementById("employee-evidence-modal"),
     media: document.getElementById("employee-modal-media"),
-    cards: [...document.querySelectorAll('[data-employee-panel="development"] .employee-card')],
+    cards: [
+      ...document.querySelectorAll(
+        '[data-employee-panel="development"] .employee-card',
+      ),
+    ],
     imageSets: professionalEvidence,
     imageId: "employee-modal-image",
     counterId: "employee-modal-counter",
@@ -296,42 +374,51 @@
     label: "Project media",
   });
 
-  [...document.querySelectorAll(".achievement-slide")].forEach((card, cardIndex) => {
-    const preview = card.querySelector(".achievement-media-button");
-    const previewImage = preview?.querySelector("img");
-    const previewImages = profileEvidence[cardIndex] || [];
-    if (!preview || !previewImage || previewImages.length < 2) return;
+  [...document.querySelectorAll(".achievement-slide")].forEach(
+    (card, cardIndex) => {
+      const preview = card.querySelector(".achievement-media-button");
+      const previewImage = preview?.querySelector("img");
+      const previewImages = profileEvidence[cardIndex] || [];
+      if (!preview || !previewImage || previewImages.length < 2) return;
 
-    const dots = document.createElement("div");
-    dots.className = "achievement-evidence-dots";
-    dots.setAttribute("aria-label", "Project media pagination");
-    dots.innerHTML = previewImages
-      .map((_, index) => `<button type="button" aria-label="Show project media ${index + 1}" class="${index === 0 ? "is-active" : ""}"></button>`)
-      .join("");
-    preview.insertAdjacentElement("afterend", dots);
+      const dots = document.createElement("div");
+      dots.className = "achievement-evidence-dots";
+      dots.setAttribute("aria-label", "Project media pagination");
+      dots.innerHTML = previewImages
+        .map(
+          (_, index) =>
+            `<button type="button" aria-label="Show project media ${index + 1}" class="${index === 0 ? "is-active" : ""}"></button>`,
+        )
+        .join("");
+      preview.insertAdjacentElement("afterend", dots);
 
-    let previewIndex = 0;
-    let previewTimer;
-    const updatePreview = (index) => {
-      previewIndex = (index + previewImages.length) % previewImages.length;
-      previewImage.src = previewImages[previewIndex];
-      dots.querySelectorAll("button").forEach((dot, dotIndex) => dot.classList.toggle("is-active", dotIndex === previewIndex));
-    };
-    const startPreview = () => {
-      clearInterval(previewTimer);
-      previewTimer = setInterval(() => updatePreview(previewIndex + 1), 3600);
-    };
-    const pausePreview = () => clearInterval(previewTimer);
+      let previewIndex = 0;
+      let previewTimer;
+      const updatePreview = (index) => {
+        previewIndex = (index + previewImages.length) % previewImages.length;
+        previewImage.src = previewImages[previewIndex];
+        dots
+          .querySelectorAll("button")
+          .forEach((dot, dotIndex) =>
+            dot.classList.toggle("is-active", dotIndex === previewIndex),
+          );
+      };
+      const startPreview = () => {
+        clearInterval(previewTimer);
+        previewTimer = setInterval(() => updatePreview(previewIndex + 1), 3600);
+      };
+      const pausePreview = () => clearInterval(previewTimer);
 
-    dots.addEventListener("click", (event) => {
-      const dot = event.target.closest("button");
-      if (!dot) return;
-      event.stopPropagation();
-      updatePreview([...dots.children].indexOf(dot));
+      dots.addEventListener("click", (event) => {
+        const dot = event.target.closest("button");
+        if (!dot) return;
+        event.stopPropagation();
+        updatePreview([...dots.children].indexOf(dot));
+        startPreview();
+      });
+      preview.addEventListener("mouseenter", pausePreview);
+      preview.addEventListener("mouseleave", startPreview);
       startPreview();
-    });
-    preview.addEventListener("mouseenter", pausePreview);
-    preview.addEventListener("mouseleave", startPreview);
-    startPreview();
-  });
+    },
+  );
 })();
