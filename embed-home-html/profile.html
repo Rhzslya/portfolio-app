@@ -710,33 +710,6 @@
       </div>
     </main>
 
-    <footer class="site-footer is-open">
-      <div class="site-footer-grid">
-        <a
-          class="footer-brand"
-          href="index.html"
-          aria-label="Rizqi Sabilla home"
-          ><img src="assets/Artboard%201%404x.png" alt="Rizqi Sabilla logo"
-        /></a>
-        <div class="footer-column">
-          <span class="footer-label">Tech Stack</span>
-          <div class="footer-stack">
-            <span>TypeScript</span><span>Bun</span><span>Hono</span
-            ><span>Postgres</span><span>React</span><span>Prisma</span
-            ><span>Zod</span><span>Svelte</span><span>Tailwind</span
-            ><span>Rust</span><span>Java</span>
-          </div>
-        </div>
-        <div class="footer-column footer-links-column">
-          <span class="footer-label">Connect</span
-          ><a href="https://github.com/" target="_blank" rel="noreferrer"
-            >GitHub <span aria-hidden="true">↗</span></a
-          ><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"
-            >LinkedIn <span aria-hidden="true">↗</span></a
-          >
-        </div>
-      </div>
-    </footer>
     <script>
       const translations = {
         en: {
@@ -1080,10 +1053,6 @@
       const meteorRain = document.getElementById("page-meteor-rain");
       const meteorClockStart = 1700000000000;
       const meteorElapsed = (Date.now() - meteorClockStart) / 1000;
-      document.documentElement.style.setProperty(
-        "--footer-line-delay",
-        `-${meteorElapsed % 3.6}s`,
-      );
       const meteorRandom = (index, salt) => {
         const value = Math.sin(index * 91.17 + salt * 17.31) * 43758.5453;
         return value - Math.floor(value);
@@ -1261,7 +1230,6 @@
         showDevelopment(developmentIndex + 1),
       );
     </script>
-    <script src="footer.js"></script>
     <script src="evidence-gallery.js"></script>
   </body>
 </html>
